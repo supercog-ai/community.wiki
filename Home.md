@@ -1,3 +1,5 @@
+# Getting Started with Supercog
+
 Supercog _agents_ are semi-autonomous programs that follow simple English instructions. Each agent is powered by a Large Language Model which gives it the ability to understand language, make plans and execute tasks.
 
 An agent is composed of these basic parts:
