@@ -51,11 +51,11 @@ Once you have created a connection, then it will appear in the drop-down next to
 
 Now that you understand the Supercog basics, you can learn more if you wish:
 
-* Learn more about [Tools](./tools)
+* Learn more about [Tools](./Agent-Tools)
 * Learn about [Triggers](./triggers) for activating your agents automatically.
-* Support for different [LLM models](./models)
-* Examples of more [complex agents](./agents)
-* Understanding [token usage](./usage)
+* Support for different [LLM models](./LLM-Models)
+* Examples of more [complex agents](./Example-Agents)
+* Understanding [token usage](./Token-Usage)
 
 
 
