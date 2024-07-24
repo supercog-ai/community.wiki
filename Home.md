@@ -11,7 +11,7 @@ You will need to provide our own **API Key** to enable the LLM. Visit the [Setti
 
 2. The **Agent Instructions** describe the work that you would like the agent to perform. If you just want to experiment it is not necessary to write any instructions. But when you want to devote your agent to a specific task, then you will want to explain that task in the instructions.
 
-3. The enabled [tools](./tools). You enable agents to perform work by giving them **tools**. Without any tools an agent is limited to answering questions based on the training data for the underlying LLM. 
+3. The enabled [tools](./Agent-Tools). You enable agents to perform work by giving them **tools**. Without any tools an agent is limited to answering questions based on the training data for the underlying LLM. 
 
 # Example: the Weather Agent
 
