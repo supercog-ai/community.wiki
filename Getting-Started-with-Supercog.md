@@ -27,3 +27,28 @@ button. Open the **Live Info** section, find the _Weather Tool_ and click Add->A
 6. In the chat box, press the up-arrow key to retrieve your question, and press `<enter>` to ask it again.
 7. Your agent should respond with an accurate weather report.
 
+## Using authenticated tools
+
+There are lots of tools which any agent can "just use". But agents get really powerful when they have authenticated access to your real work systems.
+
+To use a tool like the _Salesforce tool_ to connect to Salesforce, go to **Connections** page:
+
+<img width="650" alt="connections" src="https://github.com/user-attachments/assets/67408c51-3dc3-4b27-9b85-4ededc4b7c7c">
+
+On this page you can create a secure connection to a variety of systems. Select the system type in the drop-down menu
+and click **Add**. In the popup box name your connection, and then add your system key, or click _Connect_ if the system uses _Oauth_ for authentication.
+
+Once you have created a connection, then it will appear in the drop-down next to the tool in the _Add Tool_ popup window.
+
+## Next Steps
+
+Now that you understand the Supercog basics, you can learn more if you wish:
+
+* Learn more about [Tools](./tools)
+* Learn about [Triggers](./triggers) for activating your agents automatically.
+* Support for different [LLM models](./models)
+* Examples of more [complex agents](./agents)
+* Understanding [token usage](./usage)
+
+
+
