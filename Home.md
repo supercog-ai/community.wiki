@@ -4,7 +4,7 @@ Supercog _agents_ are semi-autonomous programs that follow simple English instru
 
 An agent is composed of these basic parts:
 
-1. The LLM model powering the agent. You can choose amongst many different LLMs, including GPT3/4/4o/4o-mini, Claude, and LLama3.x. See our [models page](./models) for descriptions of available models.
+1. The LLM model powering the agent. You can choose amongst many different LLMs, including GPT3/4/4o/4o-mini, Claude, and LLama3.x. See our [models page](./LLM-Models) for descriptions of available models.
 
 You will need to provide our own **API Key** to enable the LLM. Visit the [Settings page](https://app.supercog.ai/settings/) to set your API key.
 
