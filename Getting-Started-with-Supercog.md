@@ -6,6 +6,7 @@ An agent is composed of these basic parts:
 
 You will need to provide our own **API Key** to enable the LLM. Visit the [Settings page](https://app.supercog.ai/settings/) to set your API key.
 
+
 2. The **Agent Instructions** describe the work that you would like the agent to perform. If you just want to experiment it is not necessary to write any instructions. But when you want to devote your agent to a specific task, then you will want to explain that task in the instructions.
 
 3. The enabled [tools](./tools). You enable agents to perform work by giving them **tools**. Without any tools an agent is limited to answering questions based on the training data for the underlying LLM. 
@@ -14,10 +15,15 @@ You will need to provide our own **API Key** to enable the LLM. Visit the [Setti
 
 1. From the [Home page](https://app.supercog.ai/agents), click _New Agent_, then _Create Agent_. 
 2. Name your agent like "Scott's Weather Agent", and click **Save**.
-3. Now in the chat box (at lower right), ask a question: "What is the weather like today in Berkeley, CA?"
+3. Now in the chat box (at lower right), ask a question: "What is the weather like today in Berkeley, CA?" and press `<enter>`.
+<img width="536" alt="Screenshot 2024-07-24 at 3 16 57 PM" src="https://github.com/user-attachments/assets/cafc107e-d15f-4806-b742-a3da7f1554fd">
+
 4. Your agent will answer like this:
 `I don't have real-time access to current weather data. `
-5. Now click the **Add Tool** button. Open the **Live Info** section, find the _Weather Tool_ and click Add->Add Tool.
-6. In the chat box, press the up-arrow key to retrieve your question, and press <Enter> to ask it again.
+5. Now click the <img width="95" alt="add_tool_button" src="https://github.com/user-attachments/assets/833a3293-9371-474a-9753-c00ca97a9bf0">
+button. Open the **Live Info** section, find the _Weather Tool_ and click Add->Add Tool.
+<img width="626" alt="tools_window" src="https://github.com/user-attachments/assets/79dfbb3c-02d7-40b4-b3ce-34ec39623a02">
+
+6. In the chat box, press the up-arrow key to retrieve your question, and press `<enter>` to ask it again.
 7. Your agent should respond with an accurate weather report.
 
