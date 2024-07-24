@@ -33,16 +33,21 @@ button. Open the **Live Info** section, find the _Weather Tool_ and click Add->A
 
 There are lots of tools which any agent can "just use". But agents get really powerful when they have authenticated access to your real work systems.
 
-To use a tool like the _Salesforce tool_ to connect to Salesforce, go to **Connections** page:
+To use a tool like the _Salesforce tool_ to connect to Salesforce, go to the **Connections** page:
 
 <img width="650" alt="connections" src="https://github.com/user-attachments/assets/67408c51-3dc3-4b27-9b85-4ededc4b7c7c">
 
 On this page you can create a secure connection to a variety of systems. Select the system type in the drop-down menu
 and click **Add**. In the popup box name your connection, and then add your system key, or click _Connect_ if the system uses _Oauth_ for authentication.
 
+<img width="628" alt="Screenshot 2024-07-24 at 4 49 12 PM" src="https://github.com/user-attachments/assets/61e7096a-0958-4ea4-afca-24e4a442abbb">
+
+Click the **Save** button to save your new connection. By default all Connections are private. But if you toggle _Shared Connection_ then anyone else on your team can re-use that Connection in their agent.
+
 Once you have created a connection, then it will appear in the drop-down next to the tool in the _Add Tool_ popup window.
 
 ## Next Steps
+
 
 Now that you understand the Supercog basics, you can learn more if you wish:
 
