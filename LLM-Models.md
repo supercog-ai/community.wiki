@@ -6,6 +6,8 @@ Supercog supports the following families of LLM models:
 
 Open the [Settings page](https://app.supercog.ai/settings/) to set your OpenAI, Anthropic, or Groq API keys.
 
+To change the active model for your agent, open the _Settings_ section in the lower-left of the agent editor.
+
 The following describes our recommendations for choosing your LLM:
 
 ## Best Overall - Claude Sonnet 3.5
