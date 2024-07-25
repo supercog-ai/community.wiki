@@ -1,0 +1,51 @@
+Following are some good tricks to use when building your agents.
+
+The overview described the basic components of an agent: LLM, instructions, and tools. But agents have a few other components:
+
+### User Instructions
+
+Agents typically work from two different types of instructions. The first are the _agent instructions_: these
+construct the _system prompt_ to the LLM, which is the primary instruction that the LLM follows. The agent
+instructions are written by the _creator_ of the Agent.
+
+The second instruction type are _prompts_ or _user instructions_. These are the session-specific instructions given the by the user who is running the agent. When you type into the chat box you are sending the agent "user instructions".
+
+So if you have created an agent with instructions to summarize files, then the "user instruction" would be a specific request to operate on a single named file.
+
+To make agents easier to test and operate, **Supercog** lets you save a list of _User Instructions_ as part of the agent:
+
+<img width="608" alt="Screenshot 2024-07-25 at 9 46 36 AM" src="https://github.com/user-attachments/assets/5fd2e264-687f-4dfe-bbdd-7bfd39d4d9e7">
+
+Just click "New" and type instructions in the text box. You can label each instruction if you like. This is a convenient way to save "prompts" that you may want to give repeatedly to your agent.
+
+To send the instruction to the agent, just click the ▶ button.
+
+## Developing Agents
+
+When I am building agents, I typically work out the instructions interactively via chat, then I save pieces of those instructions into _User Instructions_. This makes it easy to test operations in isolation and work out the best wording for each.
+
+Once I have the instructions worked out, then I will consolidate the pieces into a single block in _Agent Instructions_.
+
+## Formatting _Agent Instructions_
+
+I often use _list style_ when formatting agent instructions:
+
+```
+1. Do this first
+2. Then do this
+3. Then finally do this
+```
+
+This is easy to read and easy for the agent to understand. One little trick is that you can use '#' to "comment out" lines and they will be skipped when the agent runs:
+
+```
+1. Do this first
+# 2. Then do this (this step will be omitted)
+3. Then finally do this
+```
+
+# Agent Memory and Reflection
+
+
+
+
