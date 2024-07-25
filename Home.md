@@ -2,6 +2,8 @@
 
 Supercog _agents_ are semi-autonomous programs that follow simple English instructions. Each agent is powered by a Large Language Model which gives it the ability to understand language, make plans and execute tasks.
 
+(Read [What can I do with Supercog?](./Building-with-Supercog) for background info on what Supercog can help with.)
+
 An agent is composed of these basic parts:
 
 1. The LLM model powering the agent. You can choose amongst many different LLMs, including GPT3/4/4o/4o-mini, Claude, and LLama3.x. See our [models page](./LLM-Models) for descriptions of available models.
