@@ -54,7 +54,12 @@ You can manually add facts to the agent by adding them on the _Memory_ tab:
 
 <img width="628" alt="Screenshot 2024-07-25 at 9 59 56 AM" src="https://github.com/user-attachments/assets/a9e8109b-8e4d-4672-a1de-bb346b504dba">
 
+You can also generate learning facts by having the Agent _reflect_ on its own performance. Whenever a chat session is complete, you can click the _Reflect_ button:
 
+<img width="160" alt="Screenshot 2024-07-25 at 1 55 45 PM" src="https://github.com/user-attachments/assets/92fef2e7-9f60-4efa-b5d6-97fa14341b46">
 
+This asks the agent to reflect on its performance and synthesize any facts that it should learn for the future. You can review these facts and choose which ones to save.
+
+Note that memory items are injected into the Agent LLM context, and so they will consume tokens when the agent runs.
 
 
