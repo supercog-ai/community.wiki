@@ -44,7 +44,16 @@ This is easy to read and easy for the agent to understand. One little trick is t
 3. Then finally do this
 ```
 
-# Agent Memory and Reflection
+# Agent _Memory_ and Reflection
+
+Agents will often encounter and solve problems when they are running. If a tool function call returns an error, the agent can often determine how to modify the input parameters to avoid the error.
+
+To help agents learn and improve over time, they can acquire _facts_ into long term **memory**. These facts will be made available to the agent whenever it runs.
+
+You can manually add facts to the agent by adding them on the _Memory_ tab:
+
+<img width="628" alt="Screenshot 2024-07-25 at 9 59 56 AM" src="https://github.com/user-attachments/assets/a9e8109b-8e4d-4672-a1de-bb346b504dba">
+
 
 
 
