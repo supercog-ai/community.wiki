@@ -1,5 +1,9 @@
 Supercog helps you do work and automate tasks using the power of _agents_ - LLM-based programs connected to live systems and data.
 
+**Demo videos**
+
+[Basic product demo](https://www.loom.com/share/b830cfe88b964ecfa31dea1230808338?sid=9621bda0-2c6e-4b15-b8aa-66426f0b5f78)
+
 ## Prototyping new AI Applications
 
 Supercog is a great tool for experimenting and for prototyping new generative AI applications. Building applications with code takes a lot of work, while prototyping with ChatGPT is limited to writing prompts and document analysis.
