@@ -1,3 +1,3 @@
 # Building "real world" agents with Supercog
 
-![supercog_square_logo](https://github.com/user-attachments/assets/4d2ee1e4-5e49-410d-9bd2-991b495d6380)
+![supercog_square_logo](https://github.com/user-attachments/assets/2599791b-b010-45fa-bf99-b7fbf952df56)
