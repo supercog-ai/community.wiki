@@ -1,6 +1,6 @@
 Supercog helps you do work and automate tasks using the power of _agents_ - LLM-based programs connected to live systems and data.
 
-**Demo videos**
+[Demo videos](https://www.youtube.com/@supercog-ai)
 
 [Basic product demo](https://www.loom.com/share/b830cfe88b964ecfa31dea1230808338?sid=9621bda0-2c6e-4b15-b8aa-66426f0b5f78)
 
