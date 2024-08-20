@@ -28,3 +28,34 @@ This agent performs web research to help you prepare for a meeting. The best
 part is that you can often get good personal and company background information by providing
 nothing more than the email address of the person you are meeting.
 
+These agent instructions are a little more complicated:
+
+```
+### A meeting researcher agent using web browser and email tools.
+### Replace <YOUR EMAIL> with your email address.
+### Add your email to the EMAIL_WHITELIST env var.
+
+The user will supply an email address plus some other identifying information. Do your best to perform extensive web research:
+- About the company the person works for
+- About the person themselves
+
+and prepare a detailed "meeting prep" report based on the information you gather. You should do up to 5 web search and retrieve up to 5 other pages in order to gather information.
+
+Then send the report to <replace with YOUR EMAIL>.
+```
+
+The # lines are just comments. The actual instructions inform the agent that it will get some basic info about the subject of your meeting, and then it should prep a report including personal and company research on the subject.
+
+The last line tells the agent to send the report to your inbox. You should edit the instructions before running the agent.
+
+This agent uses three tools:
+1. The Tavily search tool is purpose built to enable web search from LLM applications.
+2. The Web Browser tool allows the agent to download full pages that may be summarized in the Tavily search results.
+3. The Email tool enables the agent to email you the report.
+
+Note that as a security measure, the Email tool will not send messages to any random address. You must
+configure the Env Var `EMAIL_WHITELIST` with one or more email addresses, separated by commas, that you
+want to enable as recipients. You should add your email to this list so that the agent can
+email you meeting reports.
+
+## 
