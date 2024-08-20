@@ -1,5 +1,7 @@
 # Getting Started with Supercog AI
 
+> ⭐️ Visit the [Forum](https://github.com/supercog-ai/community/discussions) to connect with the team
+
 **Supercog is here to help!** As your digital assistant, Supercog can help with a large variety of online tasks. Unlike those other chat programs, Supercog connects to your real systems and real data, and helps you get _real_ work done. (SC can also do **fun** stuff, but lets keep that between you and me).
 
 Supercog _agents_ are semi-autonomous programs that follow simple English instructions. Each agent is powered by a Large Language Model which gives it the ability to understand language, make plans and execute tasks. You can even give agents their own sassy personality if that's your jam.
