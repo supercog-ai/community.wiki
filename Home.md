@@ -10,7 +10,7 @@ An agent is composed of these basic parts:
 
 1. The LLM model powering the agent. You can choose amongst many different LLMs, including GPT3/4/4o/4o-mini, Claude, and LLama3.x. See our [models page](./LLM-Models) for descriptions of available models.
 
-(You can use GPT-4o-mini with the free tier. To avoid bankrupting our startup you will need to provide our own **API Key** to use other models. Visit the [Settings page](https://app.supercog.ai/settings/) to set your API key using the appropriate ENV var.)
+(You can use GPT-4o-mini with the free tier. To avoid bankrupting our startup you will need to provide our own **API Key** to use other models. Visit the [Settings page](https://app.supercog.ai/settings/) to set your API key using the appropriate [Env Var](https://github.com/supercog-ai/community/wiki/Agent-Tools#environment-variables).
 
 
 2. The **Agent Instructions** describe the work that you would like the agent to perform. If you just want to experiment it is not necessary to write any instructions. But when you want to devote your agent to a specific task, then you will want to explain that task in the instructions.
@@ -19,7 +19,11 @@ An agent is composed of these basic parts:
 
 ## Supercog is waiting
 
-The eponymous _Supercog_ agent is available any time you want to just get something done quickly.  
+The eponymous _Supercog_ agent is available any time you want to just get something done quickly. Just click the `Supercog` button to activate the agent, and tell it what you want to accomplish. The agent can dynamically search for, add, and configure tools to accomplish tasks immediately. Some quick things you can try out:
+
+- Try saying "lets add the Tavily tool" , then ask for any information from the web
+- Try adding the Email tool and sending yourself an email
+- Try saying "Please list all of the tools"
 
 # Example: the Weather Agent
 
