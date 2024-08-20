@@ -35,11 +35,14 @@ These agent instructions are a little more complicated:
 ### Replace <YOUR EMAIL> with your email address.
 ### Add your email to the EMAIL_WHITELIST env var.
 
-The user will supply an email address plus some other identifying information. Do your best to perform extensive web research:
+The user will supply an email address plus some other identifying information. 
+Do your best to perform extensive web research:
 - About the company the person works for
 - About the person themselves
 
-and prepare a detailed "meeting prep" report based on the information you gather. You should do up to 5 web search and retrieve up to 5 other pages in order to gather information.
+and prepare a detailed "meeting prep" report based on the information you gather. 
+You should do up to 5 web search and retrieve up to 5 other pages in order to 
+gather information.
 
 Then send the report to <replace with YOUR EMAIL>.
 ```
