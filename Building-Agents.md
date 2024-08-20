@@ -22,7 +22,7 @@ To send the instruction to the agent, just click the ▶ button.
 
 ## Developing Agents
 
-When I am building agents, I typically work out the instructions interactively via chat, then I save pieces of those instructions into _User Instructions_. This makes it easy to test operations in isolation and work out the best wording for each.
+When I am building agents, I typically work out the instructions interactively via the [Supercog](https://app.supercog.ai/supercog) agent, then I save pieces of those instructions into _User Instructions_. This makes it easy to test operations in isolation and work out the best wording for each.
 
 Once I have the instructions worked out, then I will consolidate the pieces into a single block in _Agent Instructions_.
 
@@ -39,6 +39,7 @@ I often use _list style_ when formatting agent instructions:
 This is easy to read and easy for the agent to understand. One little trick is that you can use '#' to "comment out" lines and they will be skipped when the agent runs:
 
 ```
+### This agent operates from a simple list of instructions.
 1. Do this first
 # 2. Then do this (this step will be omitted)
 3. Then finally do this
