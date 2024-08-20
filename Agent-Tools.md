@@ -28,6 +28,49 @@ One thing to note is that the more tools you give your agent, the more likely it
 
 So if you are having trouble getting the right behaviour from your agent, it is a good idea to try removing a tool to see if that improves the results.
 
+## Authenticated tools
+
+Some of the tools available in Supercog require some form of _authentication_ to use. We support a few
+different mechanisms for authentication:
+
+### Connections
+
+When you add a tool that requires credentials to use, a modal window will appear requesting that you
+provide the credentials. Some tools which support **Oauth** will show a `Connect` button for the oauth flow.
+
+You should name the connection after the purpose of the connected system, like `Sales CRM - Salesforce`
+or `JIRA - Engineering`.
+
+### Environment Variables
+
+Besides creating _named credentials_, you can also set _Environment Variables_ in your account. Env Vars
+are "global" to your account, and available to any agent that you run. Some functions require configuration
+via Env Var, including specialized frontier LLMs.
+
+**Note** that only the **name** of the Env Var
+is disclosed to the Agent, the actual **value** is only readable by tool functions. This provides
+a secure way for you to "talk" about secrets with your Agent without actually revealing sensitive
+data which might get disclosed inadvertently.  (In fact some newer LLMs, like _Claude_ will refuse to
+remember or manipulate anything that looks like a password or API key).
+
+Your agent may request, inline in the chat, for you to provide Env Var values. You can also visit
+the [Settings](https://app.supercog.ai/settings/) page and set and edit Env Vars. Note that even
+though the form for providing the Env Var value appears in the chat window, the value itself is
+never disclosed to the agent.
+
+Env Vars can also be used with the REST API tool. This allows you to access privileged ad-hoc
+APIs.
+
+Some standard Env Vars used by Supercog include:
+
+| Env Var | Purpose |
+|----------|----------|
+| OPENAI_API_KEY | API key to use OpenAI models |
+| CLAUDE_API_KEY | API key to use Anthropic models |
+| GROQ_API_KEY | API key to use Groq hosted models, like Llama 3.1 |
+| EMAIL_WHITELIST | Comma separated list of email addresses for the Email tool |
+
+
 ## Available Tools
 
 Supercog comes with a large set of available tools, covering a lot of "data processing" problems:
