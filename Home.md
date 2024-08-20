@@ -23,7 +23,7 @@ The eponymous _Supercog_ agent is available any time you want to just get someth
 
 # Example: the Weather Agent
 
-1. From the [Home page](https://app.supercog.ai/agents), click _New Agent_, then _Create Agent_. 
+1. From the [Home page](https://app.supercog.ai/home), click _Create Your Own Agent_, then _Create Agent_. 
 2. Name your agent something like "Scott's Weather Agent", and click **Save**.
 3. Now in the chat box (at lower right), ask a question: "What is the weather like today in Berkeley, CA?" and press `<enter>`.
 <img width="536" alt="Screenshot 2024-07-24 at 3 16 57 PM" src="https://github.com/user-attachments/assets/cafc107e-d15f-4806-b742-a3da7f1554fd">
