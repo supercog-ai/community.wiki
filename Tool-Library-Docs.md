@@ -9,3 +9,13 @@ a `personal access token` to authenticate:
 
 # Google Docs tool
 
+_Coming soon_. Shoot us a [note](https://github.com/supercog-ai/community/discussions) if you are looking for this.
+
+# Tavily Web Search
+
+LLM-friendly web search powered by [Tavily](https://tavily.com/).
+
+# Web Browsing
+
+Search the web and return the content of search result pages, using [Scale SERP](https://www.scaleserp.com/).
+
