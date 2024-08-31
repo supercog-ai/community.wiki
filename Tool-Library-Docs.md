@@ -22,6 +22,11 @@ As a security measure, the tool will **ONLY** send email to addresses which appe
 
 In the future we plan to allow more flexible mechanisms for authorizing destination addresses.
 
+# Slack Tool
+
+The Slack tool can be used to send messages to Slack, or to read messages from Slack channels. You need to create your own Slack Bot in order to use the tool. Create a [Slack Bot](https://api.slack.com/docs), then copy down the **Bot Token** and the **Signing Secret**. You will enter these into the connection info for the Slack tool.
+
+
 # Tavily Web Search
 
 LLM-friendly web search powered by [Tavily](https://tavily.com/).
