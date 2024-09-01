@@ -26,8 +26,56 @@ In the future we plan to allow more flexible mechanisms for authorizing destinat
 
 The Slack tool can be used to send messages to Slack, or to read messages from Slack channels. You need to create your own Slack Bot in order to use the tool. Create a [Slack Bot](https://api.slack.com/docs), then copy down the **Bot Token** and the **Signing Secret**. You will enter these into the connection info for the Slack tool.
 
+# Hubspot Tool
+
+The Hubspot tool provides functions to both query and insert/update CRM objects in Hubspot. 
+
+For your searches we leverage a search_input parameter that the LLM will fill in with filters on various properties. See the examples for how this works. In search you can also specify the properties you want to query back. In the example we show a query where the properties field is left blank which will result in a list of all properties.
+
+For Upserts (insert or update) we have the user or LLM pick a property to use as the identifier. That is the key to finding if there is an existing contact that matches the identifier. There is a good example of this for contact upsert in the examples section.
+
+get_email_engagement_stats -   Retrieves email engagement statistics from HubSpot for a specified number of days.
+get_recent_email_engagements - Retrieves recent email-related engagements from HubSpot.
+
+get_all_companies -            Retrieves all companies from the HubSpot account.
+get_all_contacts -             Retrieves all contacts from HubSpot, up to the specified limit.
+
+
+search_companies  Searches for companies using flexible criteria and retrieves specified properties.
+search_contacts   Searches for contacts using flexible criteria and retrieves specified properties.
+search_deals      Searches for deals in HubSpot based on the provided criteria.
+search_tickets    Searches for tickets in HubSpot based on the provided criteria.
+
+upsert_company    Creates a new company or updates an existing one in HubSpot.
+                  :param properties:        Dictionary of company properties
+                  :param unique_property:   The property to use for identifying existing companies (default is "domain")
+                  :return:                  A JSON string containing the created or updated company data
+upsert_contact    Creates a new contact or updates an existing one in HubSpot.
+                  :param properties:        Dictionary of contact properties
+                  :param unique_property:   The property to use for identifying existing contacts (default is "email")
+                  :return:                  A JSON string containing the created or updated contact data
+upsert_deal       Creates a new deal or updates an existing one in HubSpot.
+                  :param properties:        Dictionary of deal properties
+                  :param unique_property:   The property to use for identifying existing deals (default is "dealname")
+                  :return:                  A JSON string containing the created or updated deal data
+upsert_ticket     Creates a new ticket or updates an existing one in HubSpot.
+                  :param properties:        Dictionary of ticket properties
+                  :param unique_property:   The property to use for identifying existing tickets (default is "subject")
+                  :return:                  A JSON string containing the created or updated ticket data
+
+Examples:
+
+Example Company and Contact query:
+<img width="634" alt="Screenshot 2024-09-01 at 10 29 47 AM" src="https://github.com/user-attachments/assets/01de11e3-5f72-4ac0-9b89-538b6c258285">
+
+Example Contact query with properties:
+<img width="634" alt="Screenshot 2024-09-01 at 10 29 47 AM" src="https://github.com/user-attachments/assets/10d2ccc1-c39d-4481-9c72-12da430176ee">
+
+Example Contact Upsert:
+<img width="683" alt="Screenshot 2024-09-01 at 11 29 51 AM" src="https://github.com/user-attachments/assets/e82d97c3-59fb-4e93-a47d-fc88d0c84966">
 
 # Tavily Web Search
+
 
 LLM-friendly web search powered by [Tavily](https://tavily.com/).
 
