@@ -72,6 +72,7 @@ Example Contact query with properties:
 <img width="634" alt="Screenshot 2024-09-01 at 10 29 47 AM" src="https://github.com/user-attachments/assets/10d2ccc1-c39d-4481-9c72-12da430176ee">
 
 Example Contact Upsert:
+
 <img width="683" alt="Screenshot 2024-09-01 at 11 29 51 AM" src="https://github.com/user-attachments/assets/e82d97c3-59fb-4e93-a47d-fc88d0c84966">
 
 # Tavily Web Search
