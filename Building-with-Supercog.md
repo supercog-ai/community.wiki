@@ -2,7 +2,19 @@ Supercog helps you do work and automate tasks using the power of _agents_ - LLM-
 
 [Demo videos](https://www.youtube.com/@supercog-ai)
 
-[Basic product demo](https://www.loom.com/share/b830cfe88b964ecfa31dea1230808338?sid=9621bda0-2c6e-4b15-b8aa-66426f0b5f78)
+## Connected Co-pilot
+
+Supercog goes way beyond the built-in training of your LLM. By accessing live applications and data, and by learning about your environment, Supercog is able to help accelerate work in a much deeper way.
+
+* ChatGPT has read the _docs_ about your favorite API, but how does that API work _in practice_? Supercog can call APIs directly, examine their behavior, and update its learning based on what it finds. 
+
+* SC can also **call** those APIs on your behalf to give you an answer. Want to know how many issues were filed on your Github repo in the last week? Just ask SC to answer the question and it will use the Github API to find out. Don't know what API endpoint returns that info? - me neither!
+
+* Try **exploring** your systems and data. SC can examine customizations inside a SaaS app, or examine sample data records. SC also brings a wealth of _domain knowledge_ to this exploration, so it can help explain what certain fields mean, or how certain tables are likely being used.
+
+* SC understands SQL data stores and lots of file formats. It can also synthesize system-specific queries like Salesforce SOQL and JIRA JQL.
+
+* Need to cross-check with some other info? Add a browser tool and let Supercog lookup new information (guide, Swagger docs, live info) from the internet.
 
 ## Prototyping new AI Applications
 
@@ -17,17 +29,9 @@ With Supercog you can prototype a whole application as an Agent, including multi
 - file and data processing
 - quickly accessing APIs
 
-## Exploring and working with systems
-
-Leverage Supercog's natural language skills and vast training data to help you explore systems at work:
-
-- Ask questions in natural language about any data or schemas from your database or data warehouse.
-- Ask for explanations of code. Supercog can understand (and write) even esoteric languges like Salesforce Apex.
-- Ask Supercog to introspect schemas in your CRM system, like "please explain the custom fields on our Salesforce Opportunity object". Supercog can also easily synthesize system-specific queries like Salesforce SOQL and JIRA JQL. Quickly explore systems with queries like "show me how many JIRA issues were closed in the APP project this week".
-
 ## Processing data
 
-Supercog has a smart "data processing" layer that allows the LLM to orchestrate functions that can query, transform, and insert thousands of records efficiently. Not only are basic data movement tasks easy:
+Do you have any "data monkey" jobs to do? These come up all the time - the need to pull data from somewhere, manipulate it, push it to somewhere else. Supercog excels at these "glue" tasks. It has a smart "data processing" layer that allows the LLM to orchestrate functions that can query, transform, and insert thousands of records efficiently. Not only are basic data movement tasks easy:
 
     please download all the Leads from Salesforce and save them to a Snowflake table
 
