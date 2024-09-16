@@ -18,8 +18,8 @@ At present Claude offers the best combination of advanced reasoning capabilities
 
 The default LLM selected when you create a new agent is GPT4o-mini. This models offers good reasoning capability, reliable results, and costs a fraction of the other leading models (0.15 cents/1k tokens vs. 3 cents/1k tokens for Claude 3.5).
 
-## Advanced Reasoning - GPT4-Turbo
+## Advanced Reasoning - GPT-4o
 
-The GP4-Turbo model is quite expensive (10 cents/1k tokens) but it offers very advanced reasoning and instruction following. We recommend trying advanced agents with Claude 3.5 or GPT-mini first, and then resorting to GPT4 if you don't get the desired behavior.
+The GP-4o model is quite expensive (10 cents/1k tokens) but it offers very advanced reasoning and instruction following. We recommend trying advanced agents with Claude 3.5 or GPT-mini first, and then resorting to GPT4 if you don't get the desired behavior.
 
 
