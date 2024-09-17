@@ -33,7 +33,7 @@ The Salesforce Tool provides functionality to interact with Salesforce, allowing
 
 # Admin Tool
 
-Here's the concise documentation for the AdminTool based on the provided code: The AdminTool provides functionality for managing agent schedules, retrieving system information, and interacting with job and trigger services. 
+The AdminTool provides functionality for managing agent schedules, retrieving system information, and interacting with job and trigger services. 
 ## Key Features
 - Retrieve running job statistics
 - Get active triggers
@@ -158,7 +158,7 @@ The Database Tool provides functionality to interact with various types of datab
 
 # Hubspotcrmtool
 
-Here's the concise documentation for the HubspotCRMTool: The HubspotCRMTool provides functionality to interact with HubSpot CRM, view email engagement statistics, perform batch operations on companies, and retrieve contacts. 
+The HubspotCRMTool provides functionality to interact with HubSpot CRM, view email engagement statistics, perform batch operations on companies, and retrieve contacts. 
 ## Key Features
 - Retrieve email engagement statistics and recent engagements
 - Search and retrieve companies, contacts, deals, and tickets
@@ -946,7 +946,7 @@ Image Analysis Tool The Image Analysis Tool provides functionality to analyze im
 
 # Slack Tool
 
-Here's the concise documentation for the Slack AI agent tool code: The Slack Tool provides functionality to interact with Slack, allowing sending messages to channels and retrieving channel information. 
+The Slack Tool provides functionality to interact with Slack, allowing sending messages to channels and retrieving channel information. 
 ## Key Features
 - Send messages to Slack channels
 - List available Slack channels
@@ -1155,7 +1155,7 @@ The REST API Tool V2 provides functionality to interact with arbitrary REST API 
 
 # Speech To Text
 
-Here's the concise documentation for the provided "AI agent tool" code: The Speech to Text Tool provides functionality to convert speech to text using OpenAI's Whisper API. 
+The Speech to Text Tool provides functionality to convert speech to text using OpenAI's Whisper API. 
 ## Key Features
 - Convert speech from microphone input to text
 - Convert speech from audio files to text
@@ -1696,7 +1696,7 @@ The Google Docs Tool provides functionality to interact with Google Docs, Sheets
 - This tool requires setting up OAuth 2.0 credentials for Google API access.
 - Environment variables GDOCS_CLIENT_ID and GDOCS_CLIENT_SECRET must be set with the appropriate OAuth client credentials.
 
-# Yt Transcription Tool
+# Youtube Transcription Tool
 
 YouTube Transcription Tool The YouTube Transcription Tool provides functionality to transcribe YouTube videos and add them to a RAG (Retrieval-Augmented Generation) database, as well as search through stored transcriptions. 
 ## Key Features
