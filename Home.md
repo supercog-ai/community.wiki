@@ -19,13 +19,14 @@ An agent is composed of these basic parts:
 
 3. The enabled [tools](./Agent-Tools). You enable agents to perform work by giving them **tools**. Without any tools an agent is limited to the capabilities of the underlying LLM. 
 
-## Supercog is waiting
+## _Supercog agent_ awaits
 
-The eponymous _Supercog_ agent is available any time you want to just get something done quickly. Just click the `Supercog` button to activate the agent, and tell it what you want to accomplish. The agent can dynamically search for, add, and configure tools to accomplish tasks immediately. Some quick things you can try out:
+The eponymous _Supercog_ agent is available any time you want to just get something done quickly. Just click the `Supercog` tile to activate the agent, and tell it what you want to accomplish. The agent can dynamically search for, add, and configure tools to accomplish tasks immediately. Some quick things you can try out:
 
+- Try saying "What tools can we use?"
 - Try saying "lets add the Tavily tool" , then ask for any information from the web
-- Try adding the Email tool and sending yourself an email
-- Try saying "Please list all of the tools"
+- Try adding the speech to text tool, and ask Supercog to speak you
+- Try analyzing uploaded images
 
 # Example: the Weather Agent
 
