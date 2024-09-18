@@ -19,7 +19,7 @@ An agent is composed of these basic parts:
 
 3. The enabled [tools](./Agent-Tools). You enable agents to perform work by giving them **tools**. Without any tools an agent is limited to the capabilities of the underlying LLM. 
 
-## Supercog is waiting
+## _Supercog agent_ awaits
 
 The eponymous _Supercog_ agent is available any time you want to just get something done quickly. Just click the `Supercog` button to activate the agent, and tell it what you want to accomplish. The agent can dynamically search for, add, and configure tools to accomplish tasks immediately. Some quick things you can try out:
 
