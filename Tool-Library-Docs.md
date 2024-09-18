@@ -12,16 +12,19 @@ The Salesforce Tool provides functionality to interact with Salesforce, allowing
 - list_sobjects: Returns names of SObjects matching a given string
 - list_custom_objects: Returns names and metadata of all custom SObjects
 - describe_sobject: Returns metadata description of a specific SObject 
+
 **Data Retrieval**
 - salesforce_search_by_SOQL: Executes a SOQL query and returns results
 - salesforce_SOSQL_search: Performs a SOSL search and returns results
 - get_object_by_id: Retrieves details of a specific record by ID 
+
 **Data Manipulation**
 - create_salesforce_record: Creates a new record in Salesforce
 - update_salesforce_record: Updates an existing record in Salesforce
 - insert_list_of_objects: Inserts multiple records from a dataframe
 - upsert_list_of_objects: Upserts records from a dataframe
 - insert_mapped_objects: Inserts objects mapped from an Excel spreadsheet 
+
 **Code Execution**
 - salesforce_execute_anonymous: Executes arbitrary Apex code 
 ## Usage Notes
