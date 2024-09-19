@@ -1,6 +1,6 @@
 # Getting Started with Supercog AI
 
-> ⭐️ Visit the [Forum](https://github.com/supercog-ai/community/discussions) to connect with the team
+> ⭐️ Join us on [Discord](https://discord.gg/PYqM6hZZ) or visit the [Forum](https://github.com/supercog-ai/community/discussions) to connect with the team
 
 **Supercog is here to help!** As your **connected co-pilot**, Supercog can help with a large variety of online tasks. Unlike those other chat programs, Supercog connects to your real systems and real data, and helps you get _real_ work done. (SC can also do **fun** stuff, but lets keep that between you and me).
 
