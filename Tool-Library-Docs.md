@@ -431,6 +431,22 @@ The GmailAPI Tool provides functionality to interact with Gmail, allowing users 
 ## Configuration
 - This tool requires OAuth 2.0 credentials for Gmail API access. Configure it with GMAIL_CLIENT_ID and GMAIL_CLIENT_SECRET in the global configuration.
 
+# Google Calendar
+
+The Google Calendar tools enables your Agent to interact with your Google Calendar. Primary functions are to read calendar events, or to create a calendar event. Use Oauth to connect your Calendar to Supercog.
+
+## Main functions
+**Reading calendar events**
+- get_attendee_status - Get the attendance status for all attendees of a specific event.
+- get_calendar_list - Get a list of available calendars.
+- get_event_details - Get detailed information about a specific event.
+- get_events_by_date_range - Get events within a specific date range.
+- list_upcoming_events - List upcoming events from the specified calendar.
+
+**Creating events** 
+- create_event - Create a new calendar event.
+
+
 # Google Docs
 
 The Google Docs Tool provides functionality to interact with Google Drive and Google Docs services. 
