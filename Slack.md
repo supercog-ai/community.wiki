@@ -18,4 +18,5 @@
 
 ### Connection features
 
+### Collaboration features
 
