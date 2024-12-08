@@ -1,118 +1,124 @@
-
-# AI Image Recognition
-
-The AI Image Recognition Tool provides functionality to analyze images using OpenAI's vision-enabled language models. 
-## Key Features
-- Analyze images based on user queries
-- Support for both image URLs and local image files 
-## Main Functions 
-**Image Analysis**
-- analyze_image: Uses LLM to analyze a given image to answer a specific query 
-## Usage Notes
-- The tool can process images from URLs or local file paths
-- For local files, the tool automatically determines the MIME type and encodes the image data
-- The analysis result includes a markdown-formatted image display and the LLM's response 
-## Configuration
-- This tool requires specifying an OpenAI API key.
+# AI Agent Tools Documentation
 
 # Admin
 
-The AdminTool provides functionality to manage agent schedules and retrieve system information. 
+The Admin Tool provides functionality for managing agent schedules and retrieving system information. 
 ## Key Features
 - Retrieve statistics about running jobs and active triggers
-- Cancel jobs and triggers
+- Cancel running jobs and triggers
 - Get system information
-- Fetch current running jobs 
+- Fetch current running agent jobs 
 ## Main Functions 
 **Job and Trigger Management**
 - get_running_job_stats: Retrieve statistics about running jobs
-- get_active_triggers: Fetch information about active triggers
-- cancel_job: Cancel a specific job running on the apscheduler
-- cancel_trigger: Cancel a running trigger for a specific agent 
+- get_active_triggers: Get information about active triggers
+- cancel_job: Cancel a specific running job
+- cancel_trigger: Cancel a trigger for a given agent 
 
 **System Information**
-- wakeup: Return context information about the system environment 
+- wakeup: Return system context information including date, time, OS, Python version, and more 
 
 **Current Jobs**
 - get_current_jobs: Retrieve a list of currently running Agent jobs 
 ## Usage Notes
-- This tool interacts with a trigger service to manage jobs and triggers
-- System information includes details like current date/time, OS, Python version, and more 
+- This tool interacts with various services, including a trigger service for job and trigger management
+- The tool uses the tenant ID from the run context for API calls 
 ## Configuration:
-- This tool requires tenant ID for authentication and access to the trigger service.
+- This tool may require authentication credentials for certain API calls, though they are not explicitly set in the provided code.
+
 
 # Amazon S3
 
-The S3 Tool provides functionality to manage Amazon S3 buckets and objects using the AWS SDK for Python (Boto3). 
+The S3Tool provides functionality to interact with Amazon S3 (Simple Storage Service) for managing files and buckets. 
 ## Key Features
-- List S3 buckets and objects
+- List S3 buckets and files
 - Upload, download, copy, and delete files
-- Retrieve file metadata
-- Generate presigned URLs for temporary access 
+- Retrieve file metadata and generate presigned URLs
+- Read and process various file types from S3 
 ## Main Functions 
-**Bucket Operations**
-- list_s3_buckets: List all S3 buckets available to the provided credentials
-- list_files_in_bucket: List files in a specified bucket, with optional prefix filtering 
+**Bucket and File Management**
+- list_s3_buckets: List available S3 buckets
+- list_files_in_bucket: List files in a specified bucket
+- upload_file_to_s3: Upload a file to S3
+- download_file_from_s3: Download a file from S3
+- copy_file_within_s3: Copy a file within S3
+- delete_file_from_s3: Delete a file from S3 
 
 **File Operations**
-- upload_file_to_s3: Upload a local file to an S3 bucket
-- download_file_from_s3: Download a file from an S3 bucket to the local system
-- copy_file_within_s3: Copy a file from one S3 location to another
-- delete_file_from_s3: Delete a file from an S3 bucket 
-
-**Metadata and Access**
-- get_file_metadata: Retrieve metadata for a specific file in an S3 bucket
-- create_presigned_url: Generate a presigned URL for temporary access to an S3 object 
+- read_file_from_s3: Read and process various file types from S3
+- get_file_metadata: Retrieve metadata for a file in S3
+- create_presigned_url: Generate a presigned URL for an S3 object 
 ## Usage Notes
-- Ensure proper AWS credentials are provided for authentication
-- Handle potential boto3.exceptions.ClientError when using these functions 
+- Supports various file types including Excel, PDF, EML, and text files
+- Handles special characters and spaces in object names 
 ## Configuration
-- This tool requires specifying AWS credentials (AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY) for authentication.
+- This tool requires AWS credentials (AWS Access Key ID and AWS Secret Access Key) for authentication.
+
 
 # Auto Dynamic Tools
 
-Auto Dynamic Tools The Auto Dynamic Tools provides functionality for enabling and managing tools autonomously within the AI agent system. 
+Auto Dynamic Tools The Auto Dynamic Tools provides functionality for enabling and managing tools autonomously within an AI agent system. 
 ## Key Features
-- Retrieve available tools and system connections
-- Search for appropriate tools based on purpose
+- List available tools and system connections
+- Search for tools based on purpose
 - Enable tools for the AI agent
-- Universal file reading capabilities 
-## Main Functions 
-**Tool Management**
+- Universal file reading capability 
+## Main Functions **Tool Management**
 - get_tools_and_connections: Returns a list of available tools and system connections
 - search_for_tool: Searches for tools related to a specified purpose
-- enable_agent_tool: Enables a specified tool for the AI agent 
-
-**File Handling**
+- enable_agent_tool: Enables a specified tool for the AI agent **File Handling**
 - universal_read_file: Reads and extracts content from various file types 
 ## Usage Notes
-- The tool uses OpenAI's API for searching and suggesting appropriate tools
+- The tool uses OpenAI's API for tool searching functionality
 - File reading supports various formats including CSV, PDF, Excel, and plain text 
 ## Configuration
-- This tool requires an OpenAI API key for certain functionalities
+- This tool requires specifying an OpenAI API key for the tool search feature.
+
 
 # Basic Data
 
-The Basic Data Tool provides functionality to work with data objects, particularly pandas DataFrames, within an AI agent environment. 
+The Basic Data Tool provides functionality to manipulate and query dataframes using SQL-like operations. 
 ## Key Features
-- Access and preview contents of data objects 
-## Main Functions 
-**Data Preview**
-- load_full_preview_content: Returns the full contents (max 1000 rows) of a given data object 
+- Load full content of previewed data
+- Query dataframes using SQL syntax 
+## Main Functions **Data Retrieval**
+- load_full_preview_content: Retrieve the entire content of a previously previewed data object 
 ## Usage Notes
-- The tool works with data objects stored in the agent's environment
-- For DataFrames, the content is returned in CSV format
-- For other data types, the content is converted to a string representation
-- The preview is limited to a maximum of 1000 rows for DataFrames The tool does not require API keys or special authentication.
+- The tool can handle various data types, including pandas DataFrames and strings
+- When working with DataFrames, only the first 1000 rows are returned to prevent overwhelming the system
+- SQL queries on dataframes are executed using DuckDB, allowing for powerful data manipulation 
+## Configuration
+- This tool does not require any specific configuration or API keys
+
+
+# CSV
+
+The CSV Tool provides functionality to read, write, and manipulate CSV files. 
+## Key Features
+- Read CSV files and return their contents as a dataframe
+- Write data to CSV files from dataframes or lists of rows
+- Append data to existing CSV files
+- Write data to daily accumulation files with date-stamped filenames 
+## Main Functions **File Operations**
+- read_csv_file: Read a CSV file and return its contents as a dataframe
+- write_csv_file: Write data to a CSV file from a dataframe or list of rows
+- append_to_csv_file: Append data to an existing CSV file
+- write_to_daily_accumulation_file: Append data to a daily accumulation CSV file with a date-stamped filename 
+## Usage Notes
+- Supports various encodings, with 'utf-8-sig' as the default
+- Handles both dataframes and lists of rows as input
+- Automatically manages headers when appending to existing files
+- Provides options for timezone-aware date stamping in filenames
+
 
 # CaldavCalendar
 
 The CalDAV Tool provides functionality to interact with CalDAV-compatible calendar servers, including special support for iCloud Calendar integration. 
 ## Key Features
-- List and manage calendars
-- Create, update, and delete calendar events
-- Search for events within calendars
-- Special iCloud calendar features (create, share, set color) 
+- List available calendars
+- Manage calendar events (create, update, delete)
+- Search for events
+- iCloud-specific features (create calendars, share calendars, set calendar colors) 
 ## Main Functions 
 **Calendar Management**
 - list_calendars: Retrieve a list of available calendars
@@ -123,34 +129,34 @@ The CalDAV Tool provides functionality to interact with CalDAV-compatible calend
 - create_event: Add a new event to a calendar
 - update_event: Modify an existing calendar event
 - delete_event: Remove an event from a calendar
-- search_events: Find events in a calendar based on a query string 
+- search_events: Find events in a calendar matching a query 
 
-**iCloud-Specific Features**
+**iCloud Specific Functions**
 - share_icloud_calendar: Share an iCloud calendar with another user
 - get_icloud_calendar_sharing: Retrieve sharing information for an iCloud calendar
 - set_icloud_calendar_color: Change the color of an iCloud calendar
 - get_icloud_free_busy: Obtain free/busy information for an iCloud calendar 
 ## Usage Notes
 - The tool supports both generic CalDAV servers and iCloud calendars
-- iCloud-specific functions are only available when using iCloud credentials 
+- iCloud-specific functions are only available when connected to an iCloud calendar 
 ## Configuration
-- This tool requires specifying CalDAV server credentials, including the server URL, username, and password.
-- For iCloud calendars, an app-specific password must be used instead of the regular Apple ID password.
+- This tool requires authentication credentials for the CalDAV server or iCloud account.
+
 
 # Call Agent
 
-The Agent Tool provides functionality to invoke other agents from within the current agent's execution context. 
+The Agent Tool provides functionality to invoke another agent from the current agent. 
 ## Key Features
-- Dynamically create tool functions to call other agents
-- Pass prompts to target agents and retrieve their results 
+- Call another agent and retrieve its results 
 ## Main Functions 
-**Invoke Target Agent**
-- invoke_[agent_name]_agent: Call the specified agent and return its results 
+**Agent Invocation**
+- invoke_{agent_name}_agent: Call the specified agent and return its results 
 ## Usage Notes
-- The tool dynamically generates functions named after the target agents
-- Each generated function takes a prompt as input and returns the target agent's response 
+- The tool dynamically creates a function named after the target agent
+- The created function takes a prompt as input and returns the target agent's response 
 ## Configuration
-- This tool requires specifying a target agent ID and name when initializing The tool uses asynchronous execution to call target agents and handles callback management for proper event association in the Langchain framework.
+- This tool requires specifying a target agent ID and name when initializing The tool uses asynchronous execution to run the target agent and supports callback management for event tracking and association with the correct invocation in the caller.
+
 
 # Charting
 
@@ -163,250 +169,220 @@ The Matplotlib Chart Tool provides functionality to create various types of char
 - create_scatter_plot: Create a customizable scatter plot 
 
 **Bar Chart**
-- create_bar_chart: Generate a configurable bar chart (vertical or horizontal) 
+- create_bar_chart: Generate a configurable bar chart with vertical or horizontal orientation 
 
 **Line Chart**
-- create_line_chart: Produce a customizable line chart with multiple lines support 
+- create_line_chart: Produce a flexible line chart with multiple lines support 
 
 **Pie Chart**
-- create_pie_chart: Create a detailed pie chart with various customization options 
+- create_pie_chart: Create a customizable pie chart 
 
 **Histogram**
-- create_histogram: Generate a histogram with configurable bins and appearance 
+- create_histogram: Generate a configurable histogram 
 
 **DataFrame Chart**
-- create_dataframe_chart: Create charts (bar, line, or area) from pandas DataFrames 
+- create_dataframe_chart: Create various chart types from a pandas DataFrame 
 ## Usage Notes
-- All chart creation functions return a dictionary containing a markdown-formatted image link
-- Charts are automatically saved and uploaded to S3 for easy sharing and embedding
-
-# coda
-
-The Coda Tool provides functionality to interact with Coda documents, tables, and manage permissions using the Coda API. 
-## Key Features
-- List and retrieve Coda documents
-- Manage tables and rows within documents
-- Retrieve document contents and analytics 
-## Main Functions 
-**Document Management**
-- list_docs: List available Coda documents
-- get_doc_details: Get details about a specific Coda document
-- get_doc_contents: Retrieve full contents of a Coda document 
-
-**Table Operations**
-- list_tables: List tables in a Coda document
-- get_table: Get details about a specific table
-- list_rows: List rows in a table with optional filtering
-- get_row: Get details about a specific row
-- insert_rows: Insert or upsert rows into a table
-- update_row: Update a specific row in a table
-- delete_row: Delete a specific row from a table 
-
-**Analytics**
-- get_doc_analytics: Retrieve analytics data for documents
-- get_page_analytics: Get analytics data for pages within a document
-- get_doc_analytics_summary: Get summarized analytics data for documents 
-## Usage Notes
-- This tool interacts with the Coda API v1
-- Rate limiting is handled automatically with retries 
+- All functions return a dictionary containing a markdown-formatted image link
+- Charts are automatically saved and uploaded to S3 for easy embedding 
 ## Configuration
-- This tool requires a Coda API key for authentication. Generate an API key at https://coda.io/account under 'API Settings'.
+- This tool requires access to an S3 bucket for storing generated charts
+
 
 # Code Interpreter
 
-The Code Interpreter Tool provides functionality to execute code dynamically in a sandboxed environment using the E2B Code Interpreter. 
+The Code Interpreter Tool provides functionality to execute code in a sandboxed environment using the E2B Code Interpreter API. 
 ## Key Features
 - Execute arbitrary code in a secure sandbox
 - Set environment variables for the sandbox environment 
 ## Main Functions 
 **Code Execution**
-- execute_code: Run provided code in the sandboxed interpreter and return the execution results 
+- execute_code: Run provided code in a sandboxed interpreter and return the execution results 
 
 **Environment Configuration**
 - set_env_var: Set an environment variable in the sandbox 
 ## Usage Notes
-- The sandbox environment is created on-demand and persists for a short duration
-- Environment variables can be set before code execution 
+- The sandbox environment persists between calls, allowing for stateful operations
+- A new sandbox is created if environment variables are changed 
 ## Configuration
-- This tool requires an E2B API key for authentication. Obtain your API key from https://e2b.dev/docs/getting-started/api-key
+- This tool requires an E2B API key for authentication. Configure it with the API key obtained from https://e2b.dev/docs/getting-started/api-key.
+
 
 # CodeIntrospection
 
-The Code Introspection Tool provides functionality to interact with and manipulate source code within the supercog internal codebase. 
+The Code Introspection Tool provides functionality to access and manipulate internal code within the supercog system. 
 ## Key Features
-- Read source directory contents
-- Write to source files 
+- Read source code directories
+- Write to source code files 
 ## Main Functions 
 **Source Code Access**
 - read_source_directory: Returns the contents of a source directory in supercog in a format optimized for LLM consumption 
 
 **Source Code Modification**
-- write_source_file: Allows writing to source files within the supercog codebase 
+- write_source_file: Allows writing to source code files within the supercog system 
 ## Usage Notes
-- This tool is designed for internal code introspection and modification within the supercog system
-- Exercise caution when modifying source files to maintain system integrity
-
-# CSV
-
-The CSV Tool provides functionality to read and write CSV files. 
-## Key Features
-- Read data from CSV files
-- Write data to CSV files 
-## Main Functions 
-**CSV File Operations**
-- access_csv_file: Read from or write to a CSV file 
-## Usage Notes
-- The tool operates on local CSV files
-- File paths should be provided as full paths
-- For writing, data should be provided as a list of rows 
-## Configuration:
-- This tool does not require any special configuration or API keys
+- This tool is designed for internal code introspection and modification within the supercog environment
+- Exercise caution when modifying source files to avoid unintended system changes
 
 # Database
 
-The DatabaseTool provides functionality to interact with various types of databases, primarily focusing on running SQL queries and retrieving database information. 
+The Database Tool provides functionality to interact with various types of databases, including PostgreSQL, MySQL, and MSSQL. 
 ## Key Features
-- Execute SQL queries on the configured database
-- Identify the type of the connected database 
+- Execute SQL queries against connected databases
+- Retrieve database type and SQL dialect
+- Establish and test database connections 
 ## Main Functions 
-**Database Querying**
-- run_database_query: Executes a SQL query against the configured database and returns a preview of the results as a DataFrame 
+**Database Queries**
+- run_database_query: Execute a SQL query against the connected database and return the results 
 
 **Database Information**
-- get_database_type: Returns the type and SQL dialect of the connected database 
+- get_database_type: Retrieve the type and SQL dialect of the connected database 
+
+**Database Connection**
+- connect_to_database: Establish a connection to a database using a provided connection string 
 ## Usage Notes
-- The tool supports various database types including PostgreSQL, MySQL, SQLite, and MS SQL Server
-- Query results are returned as a preview of a DataFrame 
-## Configuration
+- Supports multiple database types including PostgreSQL, MySQL, and MSSQL
+- Handles various connection string formats and CLI-style commands
+- Provides error handling for connection issues and query execution 
+## Configuration:
 - This tool requires specifying a database configuration. Configure it with a connection string in the format: `postgresql://user:pass@host/database`.
+
 
 # Discord
 
 The Discord Tool provides functionality to send messages and rich embeds to a Discord channel using webhooks. 
 ## Key Features
 - Send simple messages to a Discord channel
-- Send messages with customizable embeds to a Discord channel 
+- Send messages with customized embeds to a Discord channel 
 ## Main Functions 
-**Messaging**
-- send_message: Send a message with a basic embed to a Discord channel
-- send_message_with_embed: Send a message with a customizable embed to a Discord channel 
+**Message Sending**
+- send_message: Send a simple message to a Discord channel with customizable color
+- send_message_with_embed: Send a message with a customized embed to a Discord channel 
 ## Usage Notes
-- Messages are sent with a "From: [agent_name]" title and a "from Supercog" footer
+- Messages are sent with a "from Supercog" signature
 - Embed colors can be customized using hexadecimal color codes 
-## Configuration
+## Configuration:
 - This tool requires specifying a Discord webhook URL for authentication.
+
 
 # Docs from Google Drive
 
-The Google Drive Document Source Tool provides functionality to load documents from Google Drive using the Ragie API. 
+The Google Drive Doc Source tool provides functionality to load documents from Google Drive using the Ragie API. 
 ## Key Features
-- Authorize access to Google Drive documents through OAuth
+- Initialize OAuth flow for Google Drive access
 - Load documents from connected Google Drive accounts 
 ## Main Functions 
 **Authorization**
-- get_authorize_url: Initialize the OAuth flow and return the authorization URL for Google Drive access 
+- get_authorize_url: Initialize Ragie OAuth flow and return the redirect URL for Google Drive connection 
 ## Usage Notes
-- This tool requires a connection to be established through Ragie before use
-- The tool is designed to work within the context of a larger document indexing system 
+- This tool requires a connection to be established through Ragie
+- The tool is designed to work within a tenant and index context 
 ## Configuration
 - This tool requires a Ragie API key to be set in the global configuration
-- OAuth credentials for Google Drive access are managed through the Ragie platform
+- OAuth strategy is used for authentication, requiring user login to Google
+
 
 # Docs from Local Files
 
-Local Folder Document Source The Local Folder Document Source tool provides functionality to retrieve and process documents from a specified local folder. 
+LocalFolderDocSource Tool The LocalFolderDocSource tool provides functionality to retrieve documents from a specified local folder. 
 ## Key Features
-- Access and read documents from a local directory 
+- Fetch documents from a local directory 
 ## Main Functions 
 **Document Retrieval**
-- get_documents: Yields the content of documents found in the specified local folder 
+- get_documents: Yields documents from the specified local folder 
 ## Usage Notes
-- The tool reads all files in the given folder, regardless of file type
-- Ensure the specified folder contains only readable document files 
+- The tool requires a path to a local folder containing the documents to be processed 
 ## Configuration
 - This tool requires specifying a local folder path in the authentication configuration
 
+
 # Docs from Notion
 
-The Notion Doc Source Tool provides functionality to load documents from Notion using the Ragie API. 
+The Notion Doc Source Tool provides functionality to load documents from Notion using OAuth authentication through the Ragie API. 
 ## Key Features
-- Initialize OAuth flow to connect Notion accounts
-- Load documents from connected Notion accounts 
+- Initialize OAuth flow for connecting to Notion
+- Load documents from authenticated Notion accounts 
 ## Main Functions 
 **OAuth Initialization**
-- get_authorize_url: Initialize Ragie OAuth flow and return the redirect URL for Notion connection 
+- get_authorize_url: Generate the OAuth authorization URL for Notion integration 
 ## Usage Notes
-- This tool requires an established connection through Ragie to access Notion documents
-- The tool uses OAuth for authentication 
-## Configuration:
+- This tool requires a connection to be established through Ragie before use
+- The OAuth flow is handled via Ragie's API 
+## Configuration
 - This tool requires a Ragie API key to be set in the global configuration
+
 
 # DuckDB
 
-The DuckDB Tool provides functionality to work with tabular data using DuckDB, allowing for data loading, manipulation, and querying. 
+The DuckDB Tool provides functionality to work with tabular data using DuckDB, a high-performance analytical database system. 
 ## Key Features
 - Read and write data from various file formats
-- Perform SQL queries on dataframes and tables
-- Manage DuckDB tables 
+- Query and manipulate dataframes using SQL
+- Interact with DuckDB tables 
 ## Main Functions 
 **File Operations**
-- read_file_as_dataframe: Read data from CSV, Parquet, JSON, or Excel files
-- write_dataframe_to_file: Write dataframe to CSV, Parquet, or Excel files
-- convert_text_to_dataframe: Convert text to a dataframe 
+- read_file_as_dataframe: Read data from CSV, Parquet, JSON, or Excel files into a dataframe
+- write_dataframe_to_file: Write a dataframe to a file in CSV, Parquet, or Excel format 
 
 **Dataframe Manipulation**
 - add_column_to_dataframe: Add a new column to an existing dataframe
+- convert_text_to_dataframe: Convert text data to a dataframe
 - query_dataframe: Execute SQL queries on dataframes 
 
 **DuckDB Table Operations**
-- save_duckdb_table: Store dataframe as a DuckDB table
-- load_duckdb_table: Load DuckDB table as a dataframe
-- alter_duckdb_table: Modify DuckDB table structure
+- save_duckdb_table: Save a dataframe as a DuckDB table
+- load_duckdb_table: Load a DuckDB table into a dataframe
+- alter_duckdb_table: Modify a DuckDB table using SQL ALTER statements
 - query_duckdb_tables: Execute SQL queries on DuckDB tables
 - list_duckdb_tables: List all tables in the DuckDB database
-- delete_duckdb_table: Remove a table from the DuckDB database 
+- delete_duckdb_table: Delete a table from the DuckDB database 
 ## Usage Notes
-- Column names in SQL queries should be double-quoted
+- Column names in SQL queries should be enclosed in double quotes
 - File formats are inferred from file extensions when not specified 
 ## Configuration
-- This tool requires specifying a database file location in the configuration.
+- This tool requires specifying a database file path in the configuration.
+
 
 # Dynamic Agent Functions
 
-The Dynamic Agent Tool provides functionality for AI agents to dynamically manage their capabilities and memory. 
+The Dynamic Agent Tool provides functionality for an AI agent to manage its own capabilities dynamically, including memory management and tool discovery. 
 ## Key Features
-- Save important information to long-term memory
-- Search for and enable new tools
-- Retrieve available system tools 
+- Save important facts to long-term memory
+- Search for and enable new tools dynamically 
 ## Main Functions 
 **Memory Management**
 - save_memory: Adds a new fact to the agent's long-term memory 
 
 **Tool Management**
-- get_available_system_tools: Returns a list of tools that can be enabled for the agent
+- get_available_system_tools: Retrieves a list of tools that can be enabled for the agent
 - search_for_tool: Searches for tools related to a specified purpose
-- enable_agent_tool: Enables a specific tool for the AI agent to use 
+- enable_agent_tool: Enables a specific tool for the agent to use 
 ## Usage Notes
 - The save_memory function should only be called for facts that are deemed important to remember
-- When enabling a new tool, confirm with the user before using it
+- Tool search and enabling allows the agent to expand its capabilities as needed 
+## Configuration
+- This tool requires an OpenAI API key for the tool search functionality
+
 
 # Dynamic Tool Builder
 
-The Dynamic Tool Builder provides functionality to create and manage dynamic tools within the system. 
+
+The Dynamic Tool Builder provides functionality to dynamically create and manage tool classes for an AI agent system. 
 ## Key Features
-- Create new tools dynamically
+- Create new tool classes dynamically
 - View details of created tools 
 ## Main Functions 
 **Tool Creation**
-- create_dynamic_tool: Dynamically creates and registers a new tool with specified attributes and methods 
+- create_dynamic_tool: Dynamically creates and registers a new tool class with specified attributes and methods 
 
 **Tool Inspection**
-- view_created_tool: Retrieves and displays the source code and documentation for a tool identified by its unique ID 
+- view_created_tool: Retrieves and displays the source code and documentation for a previously created tool 
 ## Usage Notes
-- The Dynamic Tool Builder allows for runtime creation and modification of tools
-- Created tools are registered in the system and can be used immediately 
-## Configuration
-- This tool requires an OpenAI API key for certain operations
+- The Dynamic Tool Builder uses Python's metaprogramming capabilities to create new classes at runtime
+- Created tools are registered in the global TOOL_REGISTRY 
+## Configuration:
+- This tool requires an OpenAI API key for certain operations.
+
 
 # Emotion Logic
 
@@ -417,9 +393,11 @@ The Emotion Logic Tool provides functionality to analyze sentiment in speech fil
 **Speech Sentiment Analysis**
 - analyze_file: Analyze sentiment in a speech file using the Emotion Logic API 
 ## Usage Notes
-- The tool uses the Emotion Logic cloud service for speech-to-text conversion and sentiment analysis 
+- The tool uses the Emotion Logic cloud service for analysis
+- Ensure the provided audio file exists before analysis 
 ## Configuration
 - This tool requires API key authentication. Configure it with an API key and API key password for the Emotion Logic service.
+
 
 # Excel
 
@@ -427,76 +405,37 @@ The Excel Tool provides functionality to read, write, and manipulate Excel files
 ## Key Features
 - Read data from Excel files
 - Create Excel files from CSV data
-- Insert and delete rows and columns
-- Manage worksheets 
+- Insert rows and columns into existing Excel files
+- Manage worksheets within Excel files 
 ## Main Functions 
-**File Operations**
-- read_excel_file: Read data from an Excel file
-- create_excel_from_csv: Create a new Excel file from a CSV file 
+**File Reading**
+- read_excel_file: Read data from a specified Excel file and sheet 
+
+**File Creation**
+- create_excel_from_csv: Create a new Excel file from CSV data 
 
 **Data Manipulation**
-- insert_rows: Insert new rows into an Excel worksheet
-- insert_cols: Insert new columns into an Excel worksheet
-- delete_rows: Delete rows from an Excel worksheet 
+- insert_rows: Insert new rows into an Excel sheet at a specified index
+- insert_cols: Insert new columns into an Excel sheet at a specified index
+- delete_rows: Delete rows from an Excel sheet 
 
 **Worksheet Management**
-- sheetnames: Get a list of worksheet names in an Excel file
+- sheetnames: Retrieve a list of worksheets in an Excel file
 - create_sheet: Create a new worksheet in an Excel file 
 ## Usage Notes
-- Functions accept file paths and worksheet names as parameters
-- Row and column operations allow specifying start indices and data to be inserted 
+- File operations are performed using the openpyxl and pandas libraries
+- Sheet names can be specified by name or index (1-based) 
 ## Configuration:
 - This tool does not require any specific configuration or API keys.
 
-# File Access
-
-The Read File Tool provides functionality to read, save, list, and extract content from various file types. 
-## Key Features
-- Read contents of different file types
-- Save text content to files
-- Create directories
-- List files in the filesystem 
-## Main Functions 
-
-**File Reading**
-- read_file: Read and return the contents of a given file, supporting various formats including HTTP URLs, Excel, COBOL, PDF, and more 
-
-**File Saving**
-- save_file: Save text content to a file
-- save_pdf_file: Convert and save content as a PDF file 
-
-**File System Operations**
-- mkdir: Create a new directory
-- list_filesystem_files: List available files in a specified directory 
-## Usage Notes
-- The tool can handle various file types and formats, including remote files via HTTP
-- PDF creation supports markdown as input format 
-## Configuration:
-- This tool does not require any specific API keys or authentication
-
-# File Download
-
-The File Download Tool provides functionality to download files and content from the web. 
-## Key Features
-- Download files from URLs and save them locally
-- Retrieve content directly from web pages, with HTML to text conversion 
-## Main Functions 
-**File Download**
-- download_url_as_file: Downloads a file from a given URL and saves it locally 
-
-**Content Retrieval**
-- download_file_content: Fetches content from a URL and returns it as text, with HTML conversion if necessary 
-## Usage Notes
-- For HTML content, the tool automatically converts it to plain text
-- Content retrieval has a default limit of 4000 characters
 
 # FTP
 
-The FTP Tool provides functionality to interact with FTP servers, allowing file and directory operations. 
+The FTP Tool provides functionality for interacting with FTP servers, allowing file and directory management operations. 
 ## Key Features
 - Connect to and disconnect from FTP servers
 - Upload and download files
-- Manage directories and file permissions 
+- Manage directories and files on the server 
 ## Main Functions 
 **Connection Management**
 - connect: Establish a connection to an FTP server
@@ -506,443 +445,511 @@ The FTP Tool provides functionality to interact with FTP servers, allowing file 
 - get_ftp_file: Download a file from the FTP server
 - put_ftp_file: Upload a file to the FTP server
 - delete_file: Remove a file from the FTP server
-- rename_file: Rename a file on the FTP server 
+- rename_file: Rename a file on the FTP server
+- change_permissions: Modify file permissions on the server 
 
 **Directory Operations**
 - ls: List files and directories in a specified directory
 - mkdir: Create a new directory on the FTP server
 - rmdir: Remove a directory from the FTP server 
-
-**Permissions**
-- change_permissions: Modify file permissions on the FTP server 
 ## Usage Notes
-- Most functions require an active FTP connection
-- File paths are relative to the current working directory on the FTP server 
+- Most operations require an active connection to the FTP server
+- File paths should be specified relative to the current working directory on the server 
 ## Configuration:
 - This tool requires FTP server credentials for authentication.
 
+
+# File Access
+
+The Read File Tool provides functionality to read, save, list, and extract content from various file types. 
+## Key Features
+- Read and extract content from different file formats
+- Save text content and PDF files
+- List files in the filesystem
+- Create directories 
+## Main Functions 
+**File Operations**
+- list_filesystem_files: Returns a list of available files on the local agent filesystem with their sizes
+- mkdir: Creates a directory at the specified path
+- read_file: Reads and returns the contents of a given file, handling various file types
+- save_file: Saves the given text content using the provided filename
+- save_pdf_file: Saves the given text as a PDF file using the provided filename
+- create_agent_directory: Creates and returns the path to an agent-specific directory 
+## Usage Notes
+- The tool can handle various file types including Excel, CSV, COBOL, PDF, EML, and more
+- It can download files from HTTP URLs
+- For specific file types like EML, it provides structured representation of the content
+
+
+# File Download
+
+The File Download Tool provides functionality to download files and content from the web. 
+## Key Features
+- Download files from URLs and save them locally
+- Retrieve file content directly from web links 
+## Main Functions 
+**File Download**
+- download_url_as_file: Downloads a file from a given URL and saves it locally 
+
+**Content Retrieval**
+- download_file_content: Fetches content from a URL and returns it as text 
+## Usage Notes
+- HTML content is automatically converted to plain text
+- Content retrieval is limited to 4000 characters by default
+
+
 # Github
 
-The GitTool provides functionality to interact with GitHub repositories and perform various Git operations using the GitHub API. 
+The GitHub Tool provides functionality to interact with GitHub repositories and perform various GitHub-related operations. 
 ## Key Features
 - Search GitHub repositories
-- Manage issues and pull requests
-- Retrieve repository contents
-- Create and delete repositories
-- Get user information 
+- Create and manage issues
+- Create and manage pull requests
+- Access repository contents
+- Manage repositories
+- Retrieve user information 
 ## Main Functions 
-**Repository Management**
-- search_repositories: Search for GitHub repositories based on various criteria
+**Repository Operations**
+- search_repositories: Search for GitHub repositories based on keywords and filters
+- get_repository_contents: Retrieve contents of a repository
 - create_repository: Create a new GitHub repository
-- delete_repository: Delete an existing GitHub repository
-- get_repository_contents: Retrieve contents of a repository 
+- delete_repository: Delete a GitHub repository 
 
-**Issues and Pull Requests**
+**Issue Management**
 - create_github_issue: Create a new issue in a GitHub repository
-- get_github_issues: Retrieve issues from a GitHub repository
-- create_pull_request: Create a new pull request
-- get_pull_requests: Retrieve pull requests from a repository
+- get_github_issues: Retrieve a list of issues for a repository
 - add_comment_to_issue: Add a comment to an existing issue 
+
+**Pull Request Operations**
+- create_pull_request: Create a new pull request
+- get_pull_requests: Retrieve a list of pull requests for a repository
+- list_repository_pull_requests: List pull requests for a specific repository 
 
 **User Information**
 - get_user_info: Retrieve information about a GitHub user
 - list_user_repositories: List repositories for a specific user 
 
-**Repository-specific Operations**
-- list_repository_pull_requests: List pull requests for a specific repository 
+**Code Search and File Operations**
+- search_in_repo: Search for code within a specific repository
+- download_repo_file: Download a file from a repository 
 ## Usage Notes
-- All functions interact with the GitHub API and require appropriate permissions 
+- Most functions support specifying a repository owner and name. If not provided, they use the default repository configured in the credentials.
+- The tool uses asynchronous HTTP requests for improved performance. 
 ## Configuration
-- This tool requires a GitHub Personal Access Token for authentication. Configure it by setting the 'git_api_key' in the tool's credentials.
+- This tool requires specifying GitHub API credentials. Configure it with a GitHub API key and optionally a default repository in the format "owner/repo".
+
+
+# Gmail Connector (IMAP)
+
+The IMAPTool provides functionality to interact with Gmail accounts using IMAP and SMTP protocols. It allows sending and retrieving emails, listing folders, and managing email processing. 
+## Key Features
+- Send emails via SMTP
+- Retrieve emails from specified folders
+- List available email folders
+- List email headers
+- Process and parse email content, including attachments 
+## Main Functions 
+**Email Operations**
+- send_email: Send an email message
+- retrieve_emails: Retrieve emails from a specified folder without tracking read status
+- retrieve_emails_once: Retrieve emails from a specified folder while tracking which emails have been read
+- list_emails: List email headers in a specified folder
+- list_folders: List all available folders in the email account 
+## Usage Notes
+- The tool uses IMAP for email retrieval and SMTP for sending emails
+- Email retrieval supports various search criteria and filtering options
+- Attachment handling is included, with files saved to a designated agent directory 
+## Configuration
+- This tool requires Gmail credentials (email address and app password) for authentication
+- Users need to create an App Password for their Gmail account to use this tool securely
+
 
 # GmailAPI
 
-The GmailAPI Tool provides functionality to interact with Gmail, allowing users to search for emails, retrieve email details, and send emails. 
+The Gmail API Tool provides functionality to interact with Gmail using the Google Gmail API. 
 ## Key Features
-- Search for emails using Gmail's advanced search syntax
-- Retrieve detailed information about specific emails
-- Send emails with plain text or markdown content, including image attachments 
+- Search for emails in a Gmail account
+- Retrieve detailed content of specific emails
+- Send emails, including support for plain text, HTML, and image attachments 
 ## Main Functions 
 **Email Search**
-- search_for_emails: Search for email messages using Gmail API's advanced search syntax 
+- search_for_emails: Search for email messages using Gmail's advanced search syntax 
 
 **Email Retrieval**
-- get_email_details: Fetch detailed information about a specific email, including converted HTML to plain text 
+- get_email_details: Fetch the full content of a specific email, converting HTML to plain text 
 
 **Email Sending**
-- send_email: Compose and send an email with options for plain text or markdown content, and image attachment 
+- send_email: Compose and send an email, with options for plain text or markdown body and image attachment 
 ## Usage Notes
-- The tool uses OAuth 2.0 for authentication with Gmail API
-- Credentials are automatically refreshed when expired 
+- Supports Gmail's advanced search syntax for email queries
+- HTML email bodies are automatically converted to plain text for easier processing
+- Markdown formatting is supported for email composition 
 ## Configuration
-- This tool requires OAuth 2.0 credentials for Gmail API access. Configure it with GMAIL_CLIENT_ID and GMAIL_CLIENT_SECRET in the global configuration.
+- This tool requires OAuth 2.0 authentication with Gmail API.
+- Users need to complete the OAuth flow to grant access to their Gmail account.
+- The tool uses GSUITE_CLIENT_ID and GSUITE_CLIENT_SECRET from global configuration.
+
 
 # Google Calendar
 
-The Google Calendar tools enables your Agent to interact with your Google Calendar. Primary functions are to read calendar events, or to create a calendar event. Use Oauth to connect your Calendar to Supercog.
+The Google Calendar Tool provides functionality to interact with Google Calendar, allowing users to manage events, retrieve information, and perform various calendar-related operations. 
+## Key Features
+- List upcoming events
+- Get events within a specific date range
+- Create, update, and delete events
+- Retrieve event details and attendee status
+- Manage participants and meetings 
+## Main Functions 
+**Event Management**
+- list_upcoming_events: Retrieve a list of upcoming events
+- get_events_by_date_range: Fetch events within a specified date range
+- create_event: Create a new calendar event
+- update_event: Modify an existing calendar event
+- delete_event: Remove a calendar event
+- get_event_details: Retrieve detailed information about a specific event
+- get_attendee_status: Get attendance status for all attendees of an event 
 
-## Main functions
-**Reading calendar events**
-- get_attendee_status - Get the attendance status for all attendees of a specific event.
-- get_calendar_list - Get a list of available calendars.
-- get_event_details - Get detailed information about a specific event.
-- get_events_by_date_range - Get events within a specific date range.
-- list_upcoming_events - List upcoming events from the specified calendar.
+**Participant and Meeting Management**
+- get_unique_participants_in_range: Retrieve unique participants from meetings in a specified period
+- get_meetings_by_participant: Find all meetings with a specific participant within a given period
+- get_todays_meetings_by_participant: Get today's meetings organized by participant
+- get_last_meeting_with_participant: Find the most recent past meeting with a specific participant
+- get_next_meeting_with_participant: Find the next upcoming meeting with a specific participant 
 
-**Creating events** 
-- create_event - Create a new calendar event.
+**Event Analytics**
+- count_events_in_range: Count events within a specific date range, with optional grouping 
+## Usage Notes
+- All date and time inputs should be in ISO format (YYYY-MM-DD or YYYY-MM-DDTHH:MM:SSZ)
+- The 'primary' calendar is used by default, but other calendar IDs can be specified 
+## Configuration
+- This tool requires OAuth authentication with Google Calendar API.
+
 
 # Google Docs
 
-The Google Docs Tool provides functionality to interact with Google Drive and Google Docs services. 
+The Google Docs Tool provides functionality to interact with Google Drive, Docs, Sheets, and Slides using the Google Drive API. 
 ## Key Features
 - List available Google Drives
 - Search for documents in Google Drive
-- Download content from Google Docs, Sheets, and Slides 
+- Download and read document content
+- Create new documents, spreadsheets, or presentations
+- Update existing documents and spreadsheets
+- Share documents with other users 
 ## Main Functions 
-**Drive Management**
-- list_drives: List all available Google Drives 
+**Drive and Document Management**
+- list_drives: List available Google Drives with optional usage information
+- search_for_docs: Search for files in Google Drive with various filtering options
+- download_doc: Download and read content from Google Docs, Sheets, or other supported file types 
 
-**Document Operations**
-- search_for_docs: Search for documents in Google Drive based on a name query
-- download_doc: Download the content of a Google Doc, Sheet, or Slide 
+**Document Creation and Editing**
+- create_document: Create a new Google Document, Spreadsheet, or Presentation
+- update_document: Update an existing Google Document with new content
+- update_spreadsheet: Update or append data to a Google Spreadsheet 
+
+**Sharing**
+- share_document: Share a Google Drive file with another user, specifying access permissions 
 ## Usage Notes
-- Supports downloading various Google document types (Docs, Sheets, Slides) as plain text or CSV
-- File identification can be done using document ID, name, or web link 
+- This tool uses the Google Drive API with the 'drive.file' scope, which requires explicit file access or use of the file picker.
+- When searching or listing files, only files explicitly shared with the application will be accessible. 
 ## Configuration
-- This tool requires setting up Google OAuth 2.0 credentials.
-- You must provide your own Google OAuth client ID and client secret as environment variables: GDOCS_CLIENT_ID and GDOCS_CLIENT_SECRET.
-- The tool uses specific OAuth scopes for accessing Google services, including Documents, Drive, and user information.
+- This tool requires OAuth 2.0 credentials for authentication. Set the GDOCS_CLIENT_ID and GDOCS_CLIENT_SECRET environment variables with your Google OAuth client credentials.
+
 
 # Google News
 
-The Google News Tool provides functionality to retrieve news articles and analyze trending topics using the Google News RSS feed. 
+The Google News Tool provides functionality to retrieve and analyze news articles from Google News using various search and filtering options. 
 ## Key Features
-- Fetch top headlines and topic-specific news
-- Search news with advanced query options
-- Get category-specific and location-based news
+- Fetch top headlines and articles on specific topics
+- Perform advanced searches with multiple parameters
+- Retrieve news by category and location
 - Analyze local and trending topics 
 ## Main Functions 
-**Headlines and Topics**
-- get_top_headlines: Retrieve top headlines for a specified language and country
-- query_topic: Get news articles related to a specific topic 
+**Headlines and Topic Search**
+- get_top_headlines: Fetch top headlines for a specified language and country
+- query_topic: Get news articles related to a specific topic
+- query_news: Perform an advanced search with multiple parameters 
 
-**Advanced Search**
-- query_news: Search for news articles with advanced filtering options 
-
-**Categorized and Location-based News**
-- get_category_news: Retrieve news from specific categories
+**Categorized and Local News**
+- get_category_news: Retrieve news from specific categories (e.g., WORLD, BUSINESS, TECHNOLOGY)
 - get_location_news: Get news articles related to a specific location 
 
 **Topic Analysis**
-- get_local_topics: Analyze and extract trending topics for a specific location
+- get_local_topics: Analyze news to extract trending topics for a specific location
 - get_trending_topics: Retrieve a list of currently trending topics on Google News 
 
 **Search Assistance**
 - explain_search_syntax: Provide an explanation of the advanced search syntax 
 ## Usage Notes
-- No API key is required for basic usage
-- The tool utilizes the Google News RSS feed, which may have usage limitations
+- The tool uses the Google News RSS feed and does not require an API key
+- Advanced search options allow for precise querying of news articles
+- Topic analysis functions provide insights into local and global trending topics
+
 
 # Hubspot
 
-The HubSpot CRM Tool provides functionality to interact with HubSpot's CRM system, allowing users to retrieve email engagement statistics, manage companies and contacts, and perform various search and upsert operations. 
+The HubSpot CRM Tool provides functionality to interact with HubSpot CRM, view email engagement statistics, perform operations on companies, contacts, deals, and tickets. 
 ## Key Features
 - Retrieve email engagement statistics
-- Manage companies and contacts
-- Search for companies, contacts, deals, and tickets
-- Create or update companies, contacts, tickets, and deals 
+- Search and manage companies, contacts, deals, and tickets
+- Upsert (create or update) CRM objects 
 ## Main Functions 
 **Email Engagements**
 - get_recent_email_engagements: Retrieve recent email-related engagements
-- get_email_engagement_stats: Obtain email engagement statistics for a specified period 
+- get_email_engagement_stats: Get email engagement statistics for a specified period 
 
-**Company Management**
+**Companies**
 - get_all_companies: Retrieve all companies from the HubSpot account
-- search_companies: Search for companies using flexible criteria
-- upsert_company: Create a new company or update an existing one 
+- search_companies: Search for companies using flexible criteria 
 
-**Contact Management**
+**Contacts**
 - get_all_contacts: Retrieve all contacts from HubSpot
-- search_contacts: Search for contacts using flexible criteria
-- upsert_contact: Create a new contact or update an existing one 
+- search_contacts: Search for contacts using flexible criteria 
 
-**Deal Management**
-- search_deals: Search for deals based on provided criteria
+**Deals**
+- search_deals: Search for deals based on provided criteria 
+
+**Tickets**
+- search_tickets: Search for tickets based on provided criteria 
+
+**Upsert Operations**
+- upsert_company: Create a new company or update an existing one
+- upsert_contact: Create a new contact or update an existing one
+- upsert_ticket: Create a new ticket or update an existing one
 - upsert_deal: Create a new deal or update an existing one 
-
-**Ticket Management**
-- search_tickets: Search for tickets based on provided criteria
-- upsert_ticket: Create a new ticket or update an existing one 
 ## Usage Notes
-- All functions return JSON-formatted strings containing the requested data or operation results
-- Some functions allow specifying properties to retrieve or filter criteria for more targeted results 
+- All functions return JSON strings containing the requested data or operation results
+- Search functions allow for flexible criteria and property retrieval
+- Upsert functions use a specified unique property to determine whether to create or update an object 
 ## Configuration
-- This tool requires specifying a HubSpot Private App Access Token in the auth_config.
+- This tool requires specifying a HubSpot Private App Access Token for authentication.
+
 
 # Image Analysis & Recognition
 
-The Image Analysis Tool provides functionality to analyze images using advanced AI vision models (Claude or GPT-4V). 
+The Image Analysis Tool provides functionality to analyze images using either Claude or GPT-4V models. 
 ## Key Features
-- Analyze images using either Claude or GPT-4V models
-- Automatic model selection based on image content and cost optimization
-- Image preprocessing including resizing and chunking for optimal analysis
-- Detailed cost estimation and reporting 
+- Analyze images using advanced AI models
+- Automatic model selection based on image content and query
+- Support for both Claude and GPT-4V models
+- Image preprocessing and optimization 
 ## Main Function 
 **Image Analysis**
-- analyze_image: Analyze an image using AI vision, with options for model selection, compression settings, and detailed statistics 
+- analyze_image: Analyze an image using AI vision models 
 ## Usage Notes
-- Supports both local file paths and image URLs
-- Automatically handles image preprocessing for optimal model input
-- Provides options for minimal compression or no compression of images
-- Can return detailed statistics on processing and costs 
-## Configuration
-- This tool requires API keys for OpenAI (GPT-4V) and Anthropic (Claude).
+- Supports various image formats and sources (URL or local file path)
+- Automatically handles image resizing and chunking when necessary
+- Provides detailed statistics on image processing and cost estimation 
+## Configuration:
+- This tool requires API keys for OpenAI and Anthropic services.
+
 
 # Image Generator
 
-The Image Generator Tool provides functionality to generate images from text descriptions using OpenAI's DALL-E model. 
+The Image Generator Tool provides functionality to generate images from textual descriptions using OpenAI's DALL-E model. 
 ## Key Features
 - Generate images based on text descriptions 
 ## Main Functions 
 **Image Generation**
-- generate_image: Creates an image from a provided text description and returns the image URL in Markdown syntax 
+- generate_image: Creates an image from a given description and returns the image URL in Markdown syntax 
 ## Usage Notes
-- The generated image is resized to 512x512 pixels before being uploaded to S3
-- The tool returns the image URL embedded in Markdown syntax for easy display 
+- The generated image is resized to 512x512 pixels
+- The image is uploaded to an S3 bucket and a public URL is returned 
 ## Configuration
-- This tool requires an OpenAI API key to be set in the global configuration as "OPENAI_API_KEY"
-- Access to an S3 bucket is necessary for image storage
+- This tool requires an OpenAI API key to be set in the global configuration
+
 
 # JIRA
 
-The JIRA Tool provides functionality to interact with JIRA issues and projects using the JIRA API. 
+The JIRA Tool provides functionality to interact with JIRA projects and issues using the JIRA API. 
 ## Key Features
-- Create JIRA tickets in specified projects
-- Search for JIRA issues using JQL queries 
+- List JIRA projects
+- Create JIRA tickets
+- Create multiple JIRA tickets from a dataframe
+- Search JIRA issues using JQL 
 ## Main Functions 
-**JIRA Ticket Creation**
-- create_jira_ticket: Creates a new JIRA ticket in the specified project 
+**Project Management**
+- list_projects: Retrieve a list of all projects in JIRA 
 
-**JIRA Issue Search**
-- search_jira_issues: Searches for JIRA issues based on a JQL query and returns results as a dataframe preview 
+**Issue Management**
+- create_jira_ticket: Create a single JIRA ticket with specified details
+- create_multiple_jira_tickets: Create multiple JIRA tickets from a dataframe
+- search_jira_issues: Search for JIRA issues using JQL and return results as a dataframe 
 ## Usage Notes
-- Requires JIRA username, personal access token, and JIRA instance URL
-- Supports different issue types (e.g., Task, Bug, Story)
-- Search results can be customized by specifying fields and preview result count 
+- The tool uses JIRA's REST API for all operations
+- JQL (JIRA Query Language) knowledge is required for advanced searching 
 ## Configuration
-- This tool requires authentication using a JIRA username, personal access token, and JIRA instance URL.
+- This tool requires specifying JIRA credentials including username, personal access token, and JIRA domain.
+
 
 # Knowledge Index Search and Saving
 
 The Ragie Tool provides functionality to search and manage knowledge indexes using the Ragie API. 
 ## Key Features
-- Search knowledge indexes for relevant content
-- Save text to knowledge indexes
-- List documents in knowledge indexes 
+- List documents in a specified index
+- Search for relevant content across knowledge indexes
+- Save text to a knowledge index 
 ## Main Functions 
-**Knowledge Index Search**
-- search_knowledge_index: Search for documents relevant to a query across specified indexes 
+**Document Listing**
+- list_documents: Retrieve a list of documents from a specified index with pagination support 
 
-**Document Management**
-- save_text_to_knowledge_index: Save text content to a specified knowledge index
-- list_documents: List documents in a specified index 
+**Knowledge Search**
+- search_knowledge_index: Search for documents relevant to a given query across specified indexes 
+
+**Content Saving**
+- save_text_to_knowledge_index: Save text content to a specified knowledge index 
 ## Usage Notes
-- The tool uses a personal index by default if no specific index is provided
+- The tool uses personal indexes by default when no specific index is provided
 - Search results are sorted by relevance and can be filtered using a threshold value 
-## Configuration:
+## Configuration
 - This tool requires specifying a Ragie API key.
+
 
 # LinkedIn Data Tool
 
-The LinkedIn Data Tool provides functionality to retrieve LinkedIn profile information, company data, and perform people searches using the RapidAPI LinkedIn Data API. 
+The LinkedIn Data Tool provides functionality to retrieve and search for LinkedIn profile and company information using the LinkedIn Data API via RapidAPI. 
 ## Key Features
-- Retrieve LinkedIn profile information
-- Get company data from LinkedIn
+- Fetch LinkedIn profile information
+- Retrieve company details from LinkedIn
 - Search for LinkedIn profiles based on various criteria 
 ## Main Functions 
 **Profile Information**
-- get_linkedin_profile_info: Fetch LinkedIn profile data for a given profile URL 
+- get_linkedin_profile_info: Fetch profile data for a given LinkedIn profile URL 
 
 **Company Information**
-- get_company_linkedin_info: Retrieve LinkedIn company information by username or domain 
+- get_company_linkedin_info: Retrieve company details using a company username or domain 
 
 **People Search**
 - linkedin_people_search: Search for LinkedIn profiles based on name, location, job title, and company 
 ## Usage Notes
 - All functions return data in a DataFrame format for consistent output 
 ## Configuration
-- This tool requires a RapidAPI key for authentication. Set the RAPIDAPI_KEY environment variable or configure it through the config module.
+- This tool requires an API key from RapidAPI for the LinkedIn Data API. Set the RAPIDAPI_KEY environment variable or configure it in the application settings.
 
-# list_manager
-
-The List Manager Tool provides functionality to create, manage, and manipulate lists with multiple columns using DuckDB as a backend. 
-## Key Features
-- Create and manage lists with custom columns
-- Add, update, search, and remove items from lists
-- Merge lists and perform bulk operations
-- Import and export list data 
-## Main Functions 
-**List Management**
-- create_list: Create a new list with specified columns and an optional primary key
-- add_items: Add multiple items to an existing list
-- search_list: Search for items in a list using SQL WHERE clauses
-- update_items: Update items in a list matching specified conditions
-- remove_items: Remove items from a list based on a WHERE clause
-- add_column: Add a new column to an existing list 
-
-**List Operations**
-- merge_lists: Merge items from a source list into a target list
-- export_list: Export a list to a file in CSV, JSON, or Excel format
-- import_list: Import items from a file into a new or existing list 
-
-**List Information**
-- get_list_summary: Get summary statistics about a list
-- get_list_schema: Retrieve schema information for a list
-- list_all_lists: Get information about all lists in the database 
-
-**List Deletion**
-- delete_list: Delete a list and its metadata completely from the database 
-## Usage Notes
-- The tool uses DuckDB as a backend for storing list data
-- System columns (system_id, created_at, modified_at, is_completed, is_archived, notes) are automatically added to each list 
-## Configuration:
-- This tool requires specifying a database configuration.
 
 # Mapping
 
-The Mapping Tool provides functionality to move and transform data between multiple systems using CSV files and mapping configurations. 
+The Mapping Tool provides functionality to move and transform data between multiple systems using CSV files and mapping definitions. 
 ## Key Features
-- Integrate data from a source CSV to a target CSV using custom mappings 
+- Integrate data between different systems using source and target CSV files
+- Apply custom field mappings to transform data 
 ## Main Functions 
 **Data Integration**
-- integrate: Move data between systems using source CSV, target CSV, and mapping definitions 
+- integrate: Move and transform data between systems using source CSV, target CSV, and mapping definitions 
 ## Usage Notes
-- The tool expects CSV files for both source and target data
-- Mappings are provided as a dictionary defining the relationship between source and target fields
-- The source CSV should have column names that match the keys in the mappings dictionary
-- The tool currently supports renaming fields but can be extended for more complex transformations 
-## Configuration
-- This tool does not require any specific API keys or authentication
+- The tool expects a source CSV file, a target CSV file name, and a dictionary of mappings
+- Mappings should define how source column names correspond to target column names
+- The source CSV file must exist in the specified path
+- The resulting transformed data is saved to the specified target CSV file
+
 
 # MeetingBot
 
-The Meeting Tool provides functionality to join, record, and retrieve transcripts from Google Meet meetings using the Transkriptor API. 
+The Meeting Tool provides functionality to manage Google Meet sessions and retrieve transcripts using the Transkriptor API. 
 ## Key Features
-- Join and record Google Meet meetings
+- Join and record Google Meet sessions
 - Retrieve transcripts from recorded meetings
 - List recent meetings
 - Get meeting information 
 ## Main Functions 
 **Meeting Management**
-- join_and_record_meeting: Joins and records a Google Meet meeting
-- retrieve_meeting: Retrieves the transcription result of a recorded meeting
-- list_recent_meetings: Lists recent meetings
-- get_meeting_info: Gets information about a specific meeting 
+- join_and_record_meeting: Joins and records a Google Meet meeting using a meeting code or full link 
+
+**Transcript Retrieval**
+- retrieve_meeting: Retrieves the transcription result of a recorded Google Meet session 
+
+**Meeting Information**
+- get_meeting_info: Retrieves information about a specific meeting
+- list_recent_meetings: Lists recent meetings or retrieves a specific meeting by order ID 
 ## Usage Notes
-- Meetings can be joined using either a meeting code or a full meeting link
-- Transcripts are available after the meeting has been processed 
+- Meeting codes or full Google Meet links are required for joining sessions
+- Transcripts may not be immediately available after a meeting ends 
 ## Configuration
-- This tool requires a Transkriptor API key.
+- This tool requires specifying a Transkriptor API key.
+
 
 # Memory Compression
 
-The Memory Compression Tool provides functionality to manage and retrieve compressed memory data stored in a database. 
+The Memory Compression Tool provides functionality to retrieve and manage compressed memory data. 
 ## Key Features
 - Retrieve full data for compressed messages 
 ## Main Functions 
 **Data Retrieval**
 - retreive_full_data_for_compressed_message: Fetch the original content of a compressed message using its unique identifier 
 ## Usage Notes
-- This tool interacts with a database to store and retrieve compressed memory data
-- Compressed messages are identified by a unique compressed_id 
-## Configuration:
+- This tool interacts with a database to store and retrieve compressed message data
+- The compressed_id parameter must be a non-empty string 
+## Configuration
 - This tool requires specifying a database configuration.
+
 
 # Native Interpreter
 
-Native Interpreter Tool The Native Interpreter Tool provides functionality to execute Python code and system commands in a sandboxed environment. 
+The Native Interpreter Tool provides functionality to execute Python code and system commands in a sandboxed environment. 
 ## Key Features
 - Execute Python code in a sandboxed interpreter
 - Run system commands within the container
 - Set environment variables in the sandbox 
 ## Main Functions 
 **Python Code Execution**
-- execute_python_code: Execute the given Python code in a sandboxed interpreter 
+- execute_python_code: Execute given Python code in a sandboxed interpreter 
 
 **System Command Execution**
-- execute_system_commands: Execute system commands on the underlying Linux system inside the container 
+- execute_system_commands: Run system commands on the underlying Linux system inside the container 
 
 **Environment Variable Management**
 - set_env_var: Set an environment variable in the sandbox 
 ## Usage Notes
-- The tool provides a sandboxed environment for code execution, enhancing security
-- System commands are executed within the container, not on the host system
-- Environment variables set using this tool are confined to the sandbox 
-## Configuration
-- This tool does not require any specific API keys or authentication
+- The tool provides a sandboxed environment for code execution
+- System commands are executed within the container's context
+- Environment variables set using this tool are local to the sandbox
 
-# nmap
 
-The Nmap Tool provides functionality to perform advanced network scans using the Nmap (Network Mapper) security scanner. 
+# PDF Tool
+
+The PDF Tool provides functionality to interact with PDF files, including reading content, saving new PDFs, and converting PDFs to images. 
 ## Key Features
-- Conduct customizable port scans on specified targets
-- Perform OS detection and version scanning
-- Execute Nmap scripts for vulnerability assessment 
+- Read content from PDF files
+- Save text content as PDF files
+- Convert PDF pages to images 
 ## Main Functions 
-**Network Scanning**
-- nmap_scan: Perform an advanced network scan on a specified target using Nmap 
+**PDF Reading**
+- read_pdf: Extract text content from a PDF file stored in S3 
+
+**PDF Creation**
+- save_pdf_file: Convert text or markdown content to a PDF file and save it to S3 
+
+**PDF to Image Conversion**
+- convert_pdf_to_images: Convert each page of a PDF to an image and upload to S3 
 ## Usage Notes
-- This tool allows for flexible configuration of scan parameters, including port range, scan type, and timing options
-- Results can be returned in various formats, including structured data, XML, or JSON
-- Use caution when scanning networks or systems you do not own or have explicit permission to test
+- PDF files are stored and retrieved from S3
+- Generated PDFs and images are accessible via download links 
+## Configuration:
+- This tool requires specifying a database configuration.
+- OpenAI API key is required for certain operations.
+
 
 # Pandas
 
-The Pandas Tool provides functionality to manipulate dataframes and convert file formats into dataframes. 
+The Pandas Tool provides functionality to manipulate dataframes and convert various file formats into dataframes using the pandas library. 
 ## Key Features
-- Read various file formats as dataframes
-- Manipulate dataframe columns
+- Read files as dataframes
+- Add columns to existing dataframes
 - Convert dataframes to text
 - Write dataframes to files 
 ## Main Functions 
 **File Operations**
-- read_file_as_dataframe: Read a file (CSV, Parquet, Excel) and return its contents as a DataFrame preview
+- read_file_as_dataframe: Read a file (CSV, Parquet, or Excel) and return its contents as a DataFrame preview
 - read_file_as_text: Read a file and return its contents as text
-- write_dataframe_to_file: Write a DataFrame to a file in various formats (CSV, Parquet, Excel) 
+- write_dataframe_to_file: Write a DataFrame to a file (CSV, Parquet, or Excel) 
 
-**DataFrame Manipulation**
+**DataFrame Manipulations**
 - add_column_to_dataframe: Add a new column to an existing DataFrame
-- get_dataframe_as_text: Convert a DataFrame to a string representation 
+- get_dataframe_as_text: Convert a DataFrame to a text representation 
 ## Usage Notes
-- File formats are automatically inferred from file extensions when possible
-- Supports CSV, Parquet, and Excel file formats
-- DataFrame operations use variable handles to reference dataframes
+- File formats supported: CSV, Parquet, and Excel
+- When file format is not specified, the tool attempts to infer it from the file name
+- DataFrame operations use variable names to reference existing dataframes in memory
 
-# PDF Tool
-
-The PDF Tool provides functionality to interact with PDF files, including reading content, saving PDFs, and converting PDFs to images. 
-## Key Features
-- Read content from PDF files
-- Save content as PDF files
-- Convert PDF files to images 
-## Main Functions 
-**PDF Reading**
-- read_pdf: Extracts text content from a PDF file stored in S3 
-
-**PDF Creation**
-- save_pdf_file: Converts markdown or text content to a PDF file and saves it to S3 
-
-**PDF to Image Conversion**
-- convert_pdf_to_images: Converts each page of a PDF file to an image and uploads them to S3 
-
-## Usage Notes
-- PDF files are stored and retrieved from S3
-- Markdown content can be converted to PDF format
-- PDF pages can be converted to individual image files 
-## Configuration
-- This tool requires specifying a database configuration.
-- OpenAI API key is required for certain operations.
 
 # Playwright
 
@@ -958,197 +965,216 @@ The Playwright Tool provides functionality to manipulate and test websites using
 - write_script: Saves a Playwright script to a file in the designated directory
 - read_script: Retrieves the content of a saved Playwright script file 
 ## Usage Notes
-- Scripts are managed in a 'playwright' directory within the current working directory
-- The tool supports both direct script execution and file-based script management 
+- Scripts are executed asynchronously, capturing both stdout and stderr
+- Scripts can be provided directly as text or referenced by filename
+- The tool manages a dedicated directory for storing Playwright scripts 
 ## Configuration
-- This tool does not require any specific API keys or authentication
+- No specific API keys or authentication required for basic usage
+
 
 # RAG Tool
 
-The RAG Tool provides functionality for Retrieval-Augmented Generation tasks using pgvector for storage and embedding. 
+The RAG Tool provides functionality for Retrieval-Augmented Generation tasks using pgvector for storage and retrieval of embedded documents. 
 ## Key Features
-- Add content to the index from various sources including local files, URLs, and dataframe-like content
-- Retrieve relevant content from the index based on a query
-- Add content from single webpages or entire websites to the index
-- List sources stored in the index with metadata 
+- Add content to the index from various sources (local files, URLs, websites)
+- Perform semantic and hybrid searches on the indexed content
+- List sources stored in the index 
 ## Main Functions 
 **Adding Content**
-- add_to_index: Add content to the index from various sources
+- add_to_index: Add content to the index from local files, file URLs, or dataframe-like content
 - add_single_webpage_to_index: Add content from a single webpage to the index
 - add_website_to_index: Add content from a website and its subpages to the index 
 
-**Retrieving Content**
-- retrieve_from_index: Search and retrieve content from the index based on a query 
+**Searching**
+- search_index: Perform semantic search on the indexed content
+- hybrid_search: Perform a hybrid search combining semantic and keyword search with re-ranking 
 
-**Listing Sources**
-- list_sources: List all unique sources stored in the index with additional metadata 
+**Utility**
+- list_sources: List all unique sources stored in the index with their chunk counts 
 ## Usage Notes
-- Supports various file formats including CSV, Excel, JSON, Parquet, text, and PDF
-- Automatically infers file format when possible
-- Handles text cleaning and chunking for optimal storage and retrieval 
+- The tool supports various file formats including CSV, Excel, JSON, Parquet, text, and PDF
+- Content is automatically split into chunks for efficient indexing and retrieval
+- Hybrid search combines semantic and keyword search for improved results 
+## Configuration
+- This tool requires specifying a database configuration using the PGVECTOR_DB_URL environment variable
+- An OpenAI API key is required for embedding generation and re-ranking in hybrid search
+- A Firecrawl API key is needed for web scraping functionality
+
+
+# REST API
+
+The REST API Tool provides functionality to interact with various REST API endpoints, supporting GET and POST methods with different data formats. 
+## Key Features
+- Make GET and POST requests to any REST API endpoint
+- Support for JSON data, form data, and file uploads
+- Handle various authentication methods including Basic Auth and API key parameters
+- Process different response types including JSON, images, HTML, plain text, CSV, and XML 
+## Main Functions 
+**REST API Call**
+- call_rest_endpoint: Make a REST API call with customizable parameters, headers, authentication, and data formats 
+## Usage Notes
+- Supports environment variable resolution in parameters and headers using ${KEY} syntax
+- Allows specifying a delay before making the API call
+- Can return responses as pandas DataFrames for JSON data
+- Handles image responses by uploading to S3 and returning a markdown-formatted image link 
 ## Configuration:
-- This tool requires specifying a database configuration. Configure it with a connection string in the format: `postgresql://user:pass@host/database`.
-- An OpenAI API key is required for embedding generation.
-- A Firecrawl API key is needed for web scraping capabilities.
+- This tool uses environment variables for sensitive information.
+
+
+# REST API (Authorized)
+
+The AuthorizedRESTAPITool provides functionality to interact with REST API endpoints that require authorization. 
+## Key Features
+- Make authorized REST API calls using various authentication methods
+- Support for Bearer token, Basic auth, custom headers, and request arguments 
+## Main Functions 
+**API Interactions**
+- get_resource: Perform GET requests to API endpoints
+- post_resource: Send POST requests with JSON or form data
+- put_resource: Execute PUT requests with JSON data
+- patch_resource: Perform PATCH requests with JSON data
+- delete_resource: Send DELETE requests to API endpoints 
+
+**Utility Functions**
+- add_request_header: Add custom headers to requests
+- debug_request: Debug API requests (implementation not shown) 
+## Usage Notes
+- Authentication is configured via a Connection object
+- Supports multiple authentication strategies: Bearer token, Basic auth, custom headers, and request arguments 
+## Configuration
+- This tool requires specifying authentication credentials in the Connection configuration.
+
 
 # Reflection
 
 The Reflection Tool provides functionality for an AI agent to reflect on its actions and learn from them. 
 ## Key Features
-- Reflect on previous actions and outputs
+- Reflect on previous runs and outputs
 - Learn from reflections and errors 
 ## Main Functions 
 **Reflection**
-- reflect: Instructs the LLM to reflect on the last run and fix any errors based on the current context 
+- reflect: Instructs the LLM to reflect on the last run and fix any errors 
 
 **Learning**
-- learn: Processes the result of a reflection or an error message for potential learning 
+- learn: Processes the result of a reflection or an error for learning purposes 
 ## Usage Notes
-- The reflect function uses the current context from previous runs and outputs
-- The learn function currently adds reflections to the context, with plans for future implementation of a RAG database for more sophisticated learning 
+- The tool adds reflections to the context for future reference
+- Future implementations may include saving reflections in a RAG database 
 ## Configuration
-- This tool does not require any specific API keys or authentication
+- No specific configuration required for this tool The ReflectionTriggerable class handles the execution of reflection tasks:
+- Supports setting a maximum number of retry attempts
+- Creates and manages agent runs for reflection
+- Parses trigger arguments to extract max tries and reflection instructions
 
-# REST API
 
-The REST API Tool V2 provides functionality to interact with various REST API endpoints, supporting different authentication methods and HTTP operations. 
+# SMS
+
+The SMS Tool provides functionality to send SMS messages via email to recipients on various mobile carriers. 
 ## Key Features
-- Flexible authentication configuration
-- Support for GET, POST, PUT, PATCH, and DELETE HTTP methods
-- Handling of various response types (JSON, image, HTML, plain text, CSV, XML) 
+- Send SMS messages using email gateways provided by mobile carriers 
 ## Main Functions 
-**Authentication**
-- prepare_auth_config: Set up authentication configuration for API requests
-- add_request_header: Add custom headers to the authentication configuration 
-
-**HTTP Operations**
-- get_resource: Perform GET requests to retrieve resources
-- post_resource: Submit POST requests with JSON or form data
-- put_resource: Send PUT requests to update resources
-- patch_resource: Execute PATCH requests for partial updates
-- delete_resource: Perform DELETE requests to remove resources 
-
-**Debugging**
-- debug_request: Retrieve debug information about a specific request object 
+**SMS Sending**
+- send_sms_via_email: Send an SMS message to a specified phone number through email 
 ## Usage Notes
-- Authentication configuration must be prepared before making authenticated requests
-- Response handling is automated based on the content type of the API response
-- Images are processed and uploaded to S3, returning a markdown-formatted image link 
-## Configuration
-- This tool uses environment variables for sensitive information. Ensure required environment variables are set before use.
+- Supports multiple carriers including T-Mobile, AT&T, Verizon, Claro, Sprint, and SprintPCS
+- Carrier must be specified when sending a message
+- Message content is appended with "(sent by supercog.ai)" 
+## Configuration:
+- This tool requires specifying email credentials for the sender. Configure it with a sender's email address and password.
 
-# REST API (Authorized)
-
-The Authorized REST API Tool provides functionality to make authenticated HTTP requests to REST API endpoints. 
-## Key Features
-- Support for various authentication methods including Bearer token, Basic auth, and custom headers
-- Ability to perform GET, POST, PUT, PATCH, and DELETE requests 
-## Main Functions 
-**HTTP Requests**
-- get_resource: Perform a GET request to the specified URL
-- post_resource: Send a POST request with JSON or form data to the specified URL
-- put_resource: Execute a PUT request with JSON data to the specified URL
-- patch_resource: Perform a PATCH request with JSON data to the specified URL
-- delete_resource: Send a DELETE request to the specified URL 
-
-**Utility Functions**
-- add_request_header: Add a custom header to the request
-- debug_request: Utility function for debugging request details 
-## Usage Notes
-- Authentication is configured via a Connection object
-- Supports Bearer token, Basic auth, custom request arguments, and custom headers for authentication 
-## Configuration
-- This tool requires specifying authentication credentials in the Connection configuration.
 
 # Salesforce
 
-The SalesforceTool provides functionality to interact with Salesforce, allowing users to read and write records, access metadata, and execute Apex code. 
+The Salesforce Tool provides functionality to interact with Salesforce, allowing users to read and write records, access metadata, and execute Salesforce Object Query Language (SOQL) queries. 
 ## Key Features
-- Query and search Salesforce objects
-- Create, update, and upsert records
-- Execute anonymous Apex code
-- Describe Salesforce objects and their fields
-- Insert and update records from external data sources 
+- List and describe Salesforce objects (SObjects)
+- Execute SOQL queries
+- Retrieve and update Salesforce records
+- Create and update custom objects
+- Execute anonymous Apex code 
 ## Main Functions 
 **Object Information**
 - list_sobjects: List SObjects matching a given string
 - list_custom_objects: List all custom SObjects
-- describe_sobject: Get metadata description of a Salesforce object 
+- describe_sobject: Describe the metadata of a specific SObject 
 
-**Data Retrieval**
-- salesforce_search_by_SOQL: Execute SOQL queries
-- salesforce_SOSQL_search: Perform SOSL searches
-- get_object_by_id: Retrieve object details by ID 
-
-**Data Manipulation**
-- create_salesforce_record: Create a new record
-- update_salesforce_record: Update an existing record
+**Data Retrieval and Manipulation**
+- salesforce_search_by_SOQL: Execute a SOQL query
+- salesforce_SOSQL_search: Perform a Salesforce Object Search Language (SOSL) search
+- get_object_by_id: Retrieve a Salesforce record by ID
+- create_salesforce_record: Create a new Salesforce record
+- update_salesforce_record: Update an existing Salesforce record
 - insert_list_of_objects: Insert multiple records from a dataframe
-- upsert_list_of_objects: Upsert records from a dataframe
-- insert_mapped_objects: Insert records from an Excel file using mappings 
+- upsert_list_of_objects: Upsert records from a dataframe 
 
-**Code Execution**
-- salesforce_execute_anonymous: Execute arbitrary Apex code 
+**Custom Object Management**
+- metadata_api_create_custom_object: Create a new custom object
+- delete_custom_object: Delete a custom object 
+
+**Apex Code Execution**
+- salesforce_execute_anonymous: Execute anonymous Apex code
+- get_latest_apex_logs: Retrieve Apex execution logs
+- list_apex_classes: List Apex classes
+- get_apex_class: Retrieve the source code of an Apex class 
 ## Usage Notes
-- The tool uses OAuth for authentication
-- Batch operations are supported for inserting and upserting records
-- Custom object creation is available through the Metadata API 
+- The tool uses OAuth for authentication and automatically refreshes tokens when needed
+- Some functions support asynchronous operations for improved performance 
 ## Configuration
-- This tool requires OAuth credentials for authentication. Configure it with your Salesforce instance URL and OAuth tokens.
+- This tool requires Salesforce OAuth credentials for authentication.
+
 
 # Salesforce Developer
 
-The Salesforce Developer Tool provides advanced functionality for interacting with Salesforce, particularly for development and administrative tasks. 
+The Salesforce Developer Tool provides advanced functionality for Salesforce development and administration tasks. 
 ## Key Features
 - Execute anonymous Apex code
-- Create and manage custom objects
+- Create and delete custom objects
 - Retrieve and analyze Apex logs
-- Query and manipulate Salesforce metadata 
+- Query and manage Apex classes
+- Interact with Salesforce REST API 
 ## Main Functions 
 **Apex Code Execution**
 - salesforce_execute_anonymous: Execute arbitrary Apex code in Salesforce 
 
 **Custom Object Management**
-- metadata_api_create_custom_object: Define and create a new custom object in Salesforce
+- metadata_api_create_custom_object: Define and create a new custom object using the Metadata API
 - delete_custom_object: Remove a custom object from Salesforce (requires confirmation) 
 
 **Apex Logs**
 - query_log_id_list_from_apex: Retrieve the most recent set of Apex execution runs
-- get_latest_apex_logs: Fetch Apex logs for recent executions 
+- get_latest_apex_logs: Fetch Apex logs for the most recent or specified run 
 
 **Apex Class Management**
-- list_apex_classes: Retrieve a list of Apex classes, optionally filtered by name prefix
-- get_apex_class: Obtain the source code of a specific Apex class 
+- list_apex_classes: Get a list of all Apex classes, with optional name filtering
+- get_apex_class: Retrieve the source code of a specific Apex class 
 
-**Salesforce API Interaction**
+**REST API Interaction**
 - call_sf_rest_api: Make GET requests to any Salesforce REST API endpoint 
-
-**Metadata Description**
-- describe_sobject: Describe the metadata of a Salesforce object (inherited from parent class) 
-
 ## Usage Notes
-- Some functions require careful handling, such as delete_custom_object which needs a confirmation challenge
-- The tool provides both synchronous and asynchronous methods for various operations 
+- Some functions require careful use and may have significant impacts on your Salesforce org
+- Always review and test code before execution in production environments 
 ## Configuration
-- This tool requires Salesforce authentication. It uses OAuth for authentication, and users need to provide a custom Salesforce hostname.
+- This tool requires Salesforce authentication. Login to Salesforce to connect your account.
+
 
 # Sample Data
 
 The Sample Data Tool provides functionality to create and generate sample CSV data for testing purposes. 
 ## Key Features
-- Create CSV files with custom column names and data
-- Generate sample CSV files based on specified data types 
+- Create CSV files with specified column names and data rows
+- Generate sample CSV data based on a given data type description 
 ## Main Functions 
 **CSV Creation**
-- create_sample_csv: Creates a CSV file with specified column names and rows of data 
+- create_sample_csv: Creates a CSV file with specified column names and data rows 
 
 **Sample Data Generation**
 - generate_sample_csv: Generates a CSV file with random contents based on a specified data type 
 ## Usage Notes
 - The tool uses OpenAI's API to intelligently generate realistic sample data
-- Generated CSV files are saved locally 
-## Configuration
-- This tool requires an OpenAI API key to be set in the global configuration as OPENAI_API_KEY
+- Generated CSV files are stored locally 
+## Configuration:
+- This tool requires specifying an OpenAI API key.
+
 
 # Send Email (built-in)
 
@@ -1156,18 +1182,18 @@ The Basic Emailer Tool provides functionality to send emails using a built-in em
 ## Key Features
 - Send emails to specified recipients
 - Send emails to the current user
-- Support for plain text and Markdown formatting 
+- Support for Markdown and plain text email bodies 
 ## Main Functions 
 **Email Sending**
-- send_email: Send an email to a specified recipient
-- send_mail_to_current_user: Send an email to the current user 
+- send_email: Send an email to a specified recipient with subject and body
+- send_mail_to_current_user: Send an email to the current user with subject and body 
 ## Usage Notes
-- The 'to' address can be 'current_user' or a natural email address
-- Message body can be formatted as 'text' or 'markdown'
-- Markdown is converted to email-friendly HTML with inline CSS 
+- Email recipients must be whitelisted in the EMAIL_WHITELIST environment variable
+- Supports Markdown formatting for email bodies, which is converted to HTML
+- Plain text versions of emails are also sent for compatibility 
 ## Configuration
-- This tool requires setting the EMAIL_WHITELIST environment variable to a comma-separated list of allowed recipient email addresses
-- The tool uses environment variables for configuration
+- This tool requires setting the EMAIL_WHITELIST environment variable to a comma-separated list of allowed recipient email addresses.
+
 
 # ServiceNow Custom
 
@@ -1175,108 +1201,100 @@ The ServiceNow Custom Tool provides functionality to interact with ServiceNow in
 ## Key Features
 - Initialize and manage ServiceNow sessions
 - Perform CRUD operations on ServiceNow records
-- Query ServiceNow tables
+- Query records with custom filters
 - Manage attachments
-- Create and manage incidents
+- Handle incidents
 - Retrieve user information
 - Execute server-side scripts 
 ## Main Functions 
 **Session Management**
-- initialize_servicenow: Initialize a ServiceNow session using stored credentials 
+- initialize_servicenow: Establish a new ServiceNow session 
 
 **Record Operations**
-- get_record: Retrieve a single record from a ServiceNow table
-- create_record: Create a new record in a ServiceNow table
-- update_record: Update an existing record in a ServiceNow table
-- delete_record: Delete a record from a ServiceNow table
-- query_records: Query records from a ServiceNow table using a query string 
+- get_record: Retrieve a single record from a specified table
+- create_record: Create a new record in a specified table
+- update_record: Update an existing record in a specified table
+- delete_record: Remove a record from a specified table
+- query_records: Fetch multiple records based on a custom query 
 
-**Attachment Management**
-- get_attachment: Retrieve an attachment from ServiceNow
-- add_attachment: Add an attachment to a ServiceNow record
-- delete_attachment: Delete an attachment from ServiceNow 
+**Attachment Handling**
+- get_attachment: Retrieve attachment details
+- add_attachment: Attach a file to a record
+- delete_attachment: Remove an attachment 
 
-**Table Schema**
-- get_table_schema: Retrieve the schema of a ServiceNow table 
+**Table Information**
+- get_table_schema: Obtain the schema of a specified table 
 
 **Incident Management**
-- create_incident: Create a new incident in ServiceNow
-- update_incident: Update an existing incident in ServiceNow
-- resolve_incident: Resolve an incident in ServiceNow 
+- create_incident: Create a new incident
+- update_incident: Modify an existing incident
+- resolve_incident: Mark an incident as resolved 
 
 **User Information**
-- get_user_info: Retrieve information about a specific user in ServiceNow
+- get_user_info: Fetch details about a specific user
 - get_current_user: Retrieve information about the currently logged-in user 
 
 **Script Execution**
-- execute_script: Execute a server-side script in ServiceNow 
-
+- execute_script: Run a server-side script in ServiceNow 
 ## Usage Notes
-- Initialize the ServiceNow session before using other functions
-- Ensure proper error handling when making API calls 
-## Configuration
-- This tool requires specifying ServiceNow credentials, including the instance URL, username, and password.
+- Most functions require an initialized ServiceNow session
+- Proper error handling is implemented for API requests 
+## Configuration:
+- This tool requires specifying ServiceNow credentials including instance URL, username, and password.
+
 
 # Single Webpage
 
-The SinglePageDocSource tool provides functionality to load and index content from a single webpage using Firecrawl for parsing. 
+The Single Page Document Source Tool provides functionality to load and index content from a single webpage using Firecrawl for parsing. 
 ## Key Features
-- Parse and index content from a single webpage
-- Store parsed content in a personal index 
+- Parse and extract content from a single webpage
+- Convert extracted content to markdown format 
 ## Main Functions 
 **Document Retrieval**
-- get_documents: Yields parsed content from a single webpage 
+- get_documents: Yields parsed content from a single webpage as Document objects 
 ## Usage Notes
-- The tool uses Firecrawl to parse webpage content
-- Parsed content is stored in a personal index using Ragie 
+- The tool uses Firecrawl to parse the webpage content
+- The parsed content is converted to markdown format
+- The tool generates a filename based on the page's og:title or URL 
 ## Configuration
 - This tool requires a Firecrawl API key and a Ragie API key to be set in the global configuration.
-- A webpage URL must be provided either through the tool's credentials or as a parameter to the get_documents function.
+- A URL for the webpage to be parsed must be provided in the tool's credentials or as a parameter.
 
-# Slack
 
-The Slack Tool provides functionality to interact with Slack channels, send messages, and retrieve channel information. 
+# Slack Tool
+
+The Slack Tool provides functionality to interact with Slack, allowing sending messages, listing channels, fetching messages, and listing users. 
 ## Key Features
 - Send messages to Slack channels
-- List available Slack channels
-- Fetch recent messages from a specified channel 
+- List Slack channels
+- Fetch messages from Slack channels
+- List Slack users 
 ## Main Functions 
-**Sending Messages**
+**Messaging**
 - send_slack_message: Send a message to a specified Slack channel 
 
 **Channel Management**
-- list_channels: Retrieve a list of available Slack channels, with optional name filtering 
+- list_slack_channels: Retrieve a list of Slack channels, optionally filtered by name 
 
 **Message Retrieval**
-- fetch_recent_messages: Fetch the most recent messages from a specified Slack channel 
+- fetch_slack_messages: Fetch recent messages from a specified Slack channel 
+
+**User Management**
+- list_slack_users: Retrieve a list of Slack users, optionally filtered by name 
 ## Usage Notes
-- Channel names should be provided without the '#' prefix
-- The tool automatically adds a "from Supercog" signature to sent messages 
-## Configuration:
+- The tool handles channel name resolution, supporting both channel names and IDs
+- User mentions in messages are automatically resolved to user names 
+## Configuration
 - This tool requires Slack Bot Token and Signing Secret for authentication.
 
-# SMS
-
-The SMS Tool provides functionality to send SMS messages via email to recipients on various mobile carriers. 
-## Key Features
-- Send SMS messages to phone numbers on supported carriers 
-## Main Functions 
-**SMS Sending**
-- send_sms_via_email: Send an SMS message to a specified phone number through email gateways 
-## Usage Notes
-- Supports multiple carriers including T-Mobile, AT&T, Verizon, Claro, Sprint, and SprintPCS
-- Carrier must be specified when sending a message
-- Messages are sent via email-to-SMS gateways provided by carriers 
-## Configuration
-- This tool requires specifying email credentials for the sender account.
 
 # Snowflake
 
-The Snowflake Tool provides functionality to interact with Snowflake databases, execute SQL queries, and manage data using the Snowflake Connector. 
+The Snowflake Tool provides functionality to interact with Snowflake databases, execute SQL queries, and manage data operations. 
 ## Key Features
 - Execute SQL queries on Snowflake databases
 - List available databases in the Snowflake warehouse
-- Upload pandas DataFrames to Snowflake tables 
+- Upload dataframes to Snowflake tables 
 ## Main Functions 
 **SQL Execution**
 - run_snowflake_sql: Execute SQL commands on a specified Snowflake database and schema 
@@ -1285,12 +1303,13 @@ The Snowflake Tool provides functionality to interact with Snowflake databases, 
 - list_databases: Retrieve a list of all databases in the Snowflake warehouse 
 
 **Data Upload**
-- upload_dataframe_to_snowflake: Upload a pandas DataFrame to a Snowflake table, with options to create or replace the table 
+- upload_dataframe_to_snowflake: Upload a pandas dataframe to a Snowflake table, with options to create or overwrite existing tables 
 ## Usage Notes
-- Ensure proper database, schema, and table names are provided when executing queries or uploading data
-- When uploading data, you can choose to create a new table or use an existing one 
+- Ensure proper database, schema, and table names are provided when executing operations
+- When uploading dataframes, you can optionally create new tables or use existing ones 
 ## Configuration
-- This tool requires Snowflake account credentials for authentication, including account name, username, password, and warehouse name.
+- This tool requires Snowflake account credentials including account name, username, password, and warehouse name for authentication.
+
 
 # Speech to Text
 
@@ -1298,68 +1317,70 @@ The Speech to Text Tool provides functionality to convert speech to text using O
 ## Key Features
 - Convert speech from audio files to text
 - Generate text from microphone input
-- Playback audio from files
-- Extract audio segments from files 
+- Extract and playback audio segments from files 
 ## Main Functions 
 **Speech to Text Conversion**
 - generate_text_from_file: Transcribe audio from a file to text
 - generate_text_from_microphone: Record audio from microphone and transcribe to text 
 
-**Audio Playback and Extraction**
-- local_playback_from_file: Play audio segment from a file locally
-- playback_from_file_to_file: Extract audio segment and save to S3
-- extract_from_file_to_file: Extract audio segment and save to S3, returning audio URL 
+**Audio Processing**
+- local_playback_from_file: Play a segment of an audio file locally
+- playback_from_file_to_file: Extract a segment of an audio file and save it to S3
+- extract_from_file_to_file: Extract a segment of an audio file and save it to S3, returning the audio URL 
 ## Usage Notes
-- Supports various audio file formats
-- Can specify start and end positions for audio processing
-- Offers options for language selection and response formatting 
-## Configuration:
-- This tool requires specifying an OpenAI API key.
+- The tool supports various audio file formats
+- Transcription can be performed on specific segments of audio files
+- Audio playback and extraction functions are available for processing audio data 
+## Configuration
+- This tool requires an OpenAI API key for accessing the Whisper API.
+
+
+# Supercog Google Docs (beta)
+
+The Google Docs Document Source Tool provides functionality to index and retrieve documents from Google Drive folders and individual files. 
+## Key Features
+- Index documents from selected Google Drive folders
+- Process individual files from Google Drive
+- Support for various file types including Google Docs, PDFs, Spreadsheets, and Word documents 
+## Main Functions 
+**Document Retrieval**
+- get_documents: Fetch and process documents from specified Google Drive folders or individual files 
+## Usage Notes
+- Requires OAuth authentication with Google
+- Supports indexing of folders and individual file selection
+- Extracts content from various file types including Google Docs, PDFs, Spreadsheets, and plain text files 
+## Configuration
+- This tool requires OAuth credentials for Google API access. Configure it with a Google client ID and client secret.
+
 
 # Swagger API Tool
 
 The Swagger Tool provides functionality to retrieve and process Swagger API documentation for constructing network requests. 
 ## Key Features
-- Load and process Swagger API documentation from a given URL
+- Load and process Swagger API documentation from a URL
 - Find relevant API endpoints based on search queries
 - List available API endpoints
 - Retrieve detailed request data for specific API endpoints 
 ## Main Functions 
-**Swagger Documentation Loading**
-- load_swagger_documentation: Loads and processes Swagger API documentation from a specified URL 
+**Documentation Loading**
+- load_swagger_documentation: Loads and processes Swagger API documentation from a given URL 
 
-**API Endpoint Search**
+**Endpoint Search**
 - find_swagger_documentation_for_request: Finds the most relevant API endpoint for a given search query 
 
-**API Endpoints Listing**
-- list_api_endpoints: Lists all available API endpoints from the loaded Swagger documentation 
-
-**Request Data Retrieval**
+**API Information**
+- list_api_endpoints: Lists all available API endpoints from the loaded Swagger documentation
 - get_api_request_data: Retrieves detailed request data for a specific API endpoint 
 ## Usage Notes
-- Swagger documentation must be loaded before using other functions
-- The tool uses OpenAI's GPT model to find relevant endpoints based on search queries 
+- Ensure Swagger documentation is loaded before using other functions
+- The tool uses GPT-4 to find relevant endpoints based on search queries 
 ## Configuration:
 - This tool requires specifying an OpenAI API key.
 
-# Tavily Web Search
-
-The Tavily Search Tool provides functionality to search the web using the Tavily Search API. 
-## Key Features
-- Perform web searches with customizable parameters
-- Option to include images in search results 
-## Main Functions 
-**Web Search**
-- tavily_search_tool: Execute a web search query and retrieve results 
-## Usage Notes
-- The tool allows customization of search parameters such as max results, search depth, and domain inclusion/exclusion
-- Search results are returned as a DataFrame preview 
-## Configuration
-- This tool requires a Tavily API key. Set it as an environment variable named "TAVILY_API_KEY" or configure it in the application settings.
 
 # Text to Speech
 
-The Text to Speech Tool provides functionality to convert text into speech using OpenAI's API and other services. 
+The Text to Speech Tool provides functionality to convert text to speech using OpenAI's API and other services. 
 ## Key Features
 - Generate speech audio from text
 - Save generated speech to a file
@@ -1372,64 +1393,79 @@ The Text to Speech Tool provides functionality to convert text into speech using
 **Utility**
 - sleep_for: Pause execution for a specified number of seconds 
 ## Usage Notes
-- The tool uses OpenAI's Text-to-Speech API for speech generation
-- Generated audio files are saved and can be accessed via a URL 
+- The tool supports various voices for text-to-speech conversion
+- Generated audio files are saved and can be accessed via URL 
 ## Configuration
-- This tool requires an OpenAI API key for authentication.
-- A Replicate API token is needed for the Bark text-to-speech model.
+- This tool requires an OpenAI API key for text-to-speech conversion
+- A Replicate API token is needed for the Bark text-to-speech model
+
 
 # Weather
 
-The Weather Tool provides functionality to retrieve current weather data and weather forecasts using the Open-Meteo API. 
+The Weather Tool provides functionality to retrieve current weather data, weather forecasts, and historical weather information using the Open-Meteo API. 
 ## Key Features
 - Get current weather conditions for a specified location
-- Retrieve hourly or daily weather forecasts 
+- Obtain hourly or daily weather forecasts
+- Retrieve historical weather data
+- Calculate historical weather averages 
 ## Main Functions 
 **Current Weather**
-- get_current_weather(longitude: str, latitude: str) -> str: Fetches current weather data for a given location, including temperature, wind speed, wind direction, and weather code. 
+- get_current_weather: Fetch current weather data for a given location 
 
 **Weather Forecast**
-- get_forecast_weather(longitude: str, latitude: str, forecast_type: str) -> str: Obtains hourly or daily weather forecast for a specified location. The forecast_type parameter can be set to 'hourly' or 'daily' to determine the return type. 
+- get_forecast_weather: Obtain hourly or daily weather forecast for a specified location 
+
+**Historical Weather**
+- get_historical_weather: Retrieve historical weather data for a specific date range
+- get_historical_averages: Calculate 5-year historical weather averages for a specific date range 
 ## Usage Notes
 - No API key is required for basic usage
-- Longitude and latitude should be provided as strings
-- The tool automatically detects and uses the system's timezone for datetime information
+- Optional API key parameter available for professional/production use
+- Latitude and longitude coordinates are used to specify locations
+- Date formats vary by function (YYYY-MM-DD for full dates, MM-DD for recurring dates)
+
 
 # Web Browsing (Scale SERP)
 
-The Web Browsing Tool provides functionality to search the web and retrieve content from web pages using the Scale SERP API. 
+The Scale SERP Browser Tool provides functionality to search the web and download web content using the Scale SERP API and other fallback methods. 
 ## Key Features
-- Perform web searches
-- Retrieve content from specific web pages 
+- Web search using Scale SERP API
+- Download and extract content from web pages
+- Fallback to ScrapingBee API if Scale SERP fails 
 ## Main Functions 
 **Web Browsing**
-- browse_web_tool: Search the web or fetch content from a specific URL 
+- browse_web_tool: Searches the web using Scale SERP API and returns full page contents related to the search term 
+
+**Web Page Download**
+- download_web_pages: Downloads and extracts content from one or more specified web pages 
 ## Usage Notes
-- The tool can perform web searches or retrieve content from a specific URL
-- It supports fallback to ScrapingBee API if Scale SERP fails
-- Results are limited to maintain a reasonable token count 
+- The tool handles HTML content extraction and formatting
+- Implements concurrency for efficient multiple page downloads
+- Includes error handling and fallback mechanisms 
 ## Configuration
-- This tool requires a Scale SERP API key.
-- Optionally, a ScrapingBee API key can be configured for fallback functionality.
+- This tool requires specifying a Scale SERP API key
+- Optionally, a ScrapingBee API key can be configured for fallback functionality
+
 
 # Web Search
 
-The Slack Web Browser Tool provides functionality to search the internet and retrieve information about people, including LinkedIn profiles. 
+The Slack Web Browser Tool provides functionality to perform web searches and retrieve information about people from various online sources, including LinkedIn. 
 ## Key Features
-- Web search for general information
-- People search with detailed profile information 
+- Conduct general web searches
+- Search for information about specific individuals 
 ## Main Functions 
 **Web Search**
-- web_search_tool: Perform a general web search for information 
+- web_search_tool: Perform a general web search using the Tavily search engine 
 
 **People Search**
-- people_web_search_tool: Search for information about a person using various parameters
-- linkedin_people_search: Search for LinkedIn profiles (provided by LinkedinDataTool) 
+- people_web_search_tool: Search for information about a person using available details such as name, email, company, or location
+- linkedin_people_search: Search for LinkedIn profiles matching the provided criteria 
 ## Usage Notes
-- The tool combines functionality from TavilySearchTool and LinkedinDataTool
-- People search can use name, email, company, or location as search parameters 
+- The tool combines results from web searches and LinkedIn profile data
+- For people searches, it returns a summary including LinkedIn profile information and general web search results 
 ## Configuration:
-- This tool requires API keys for Tavily and LinkedIn services.
+- This tool requires API keys for Tavily and LinkedIn data access.
+
 
 # Web Search and Page Browser
 
@@ -1439,33 +1475,35 @@ The TavilySearchTool provides functionality to perform web searches and retrieve
 - Retrieve search results including web pages and optionally images 
 ## Main Functions 
 **Web Search**
-- web_search_tool: Execute a web search query and return results 
+- web_search_tool: Execute a web search query and retrieve results 
 ## Usage Notes
 - The tool uses the Tavily API to perform searches
 - Search results are returned as a DataFrame preview
-- Image results can be optionally included in the search 
+- Images can be optionally included in the search results 
 ## Configuration
-- This tool requires a Tavily API key. Set it as an environment variable named TAVILY_API_KEY or configure it in the application settings.
+- This tool requires a Tavily API key. Set it as an environment variable 'TAVILY_API_KEY' or configure it in the application settings.
+
 
 # Website Documents
 
-The Website Document Source tool provides functionality to crawl, parse, and index content from websites using Firecrawl and Ragie services. 
+The Website Document Source tool provides functionality to crawl, parse, and index content from specified websites using Firecrawl and Ragie services. 
 ## Key Features
 - Crawl and parse website content
-- Index parsed content into a personal Ragie index 
+- Index parsed content for later retrieval and search 
 ## Main Functions 
 **Document Retrieval**
-- get_documents: Crawls a specified website, parses its content, and yields the parsed documents 
+- get_documents: Crawls a specified website, parses its content, and yields Document objects containing the parsed information 
 ## Usage Notes
-- The tool uses Firecrawl for website crawling and parsing
-- Parsed content is indexed into a Ragie personal index
-- Rate limiting is implemented to prevent API overload 
+- The tool uses Firecrawl for web crawling and parsing
+- Parsed content is indexed using Ragie for efficient retrieval
+- Rate limiting is implemented to prevent overloading external services 
 ## Configuration
 - This tool requires a Firecrawl API key and a Ragie API key to be set in the global configuration.
 
+
 # YouTube Search
 
-The YouTube Search Tool provides functionality to search for YouTube videos, playlists, or channels using the YouTube Data API v3. 
+The YouTube Search Tool provides functionality to search for YouTube videos, playlists, and channels using the YouTube Data API v3. 
 ## Key Features
 - Search for YouTube videos, playlists, or channels
 - Retrieve detailed information about search results 
@@ -1473,73 +1511,55 @@ The YouTube Search Tool provides functionality to search for YouTube videos, pla
 **YouTube Search**
 - youtube_search_tool: Perform a search query on YouTube and return results 
 ## Usage Notes
-- Results include title, description, publish date, channel title, thumbnail URL, and video/playlist/channel URL
-- Maximum of 50 results can be returned per query (YouTube API limit) 
+- Results include title, description, publication date, channel title, thumbnail URL, and video/playlist/channel URL
+- Maximum number of results is limited to 50 due to YouTube API constraints 
 ## Configuration
-- This tool requires a YouTube Data API v3 key. Set the API key as an environment variable named "YOUTUBE_API_KEY" or in the global configuration.
+- This tool requires a YouTube Data API key. Set the API key in the environment variable `YOUTUBE_API_KEY` or in the global configuration.
+
 
 # YouTube Transcription
 
-The YouTube Transcription Tool provides functionality to transcribe YouTube videos and search through transcriptions using OpenAI's Whisper model and vector similarity search. 
+The YouTube Transcription Tool provides functionality to transcribe YouTube videos and search through transcriptions using vector embeddings. 
 ## Key Features
-- Transcribe YouTube videos and store them in a vector database
+- Transcribe YouTube videos and store the transcriptions in a database
 - Search through stored transcriptions using semantic similarity 
 ## Main Functions 
 **Transcription**
-- transcribe_youtube_video: Download audio from a YouTube video, transcribe it, and store the transcription in the database 
+- transcribe_youtube_video: Download, transcribe, and store the content of a YouTube video 
 
 **Search**
 - search_transcriptions: Search through stored transcriptions using semantic similarity 
 ## Usage Notes
 - Requires a PostgreSQL database with pgvector extension
-- Uses OpenAI's API for transcription and embedding generation 
+- Uses OpenAI's Whisper model for transcription and embeddings for search 
 ## Configuration
 - This tool requires specifying a database configuration and an OpenAI API key.
 
-# zap
-
-The ZAP Tool provides functionality to perform security scans on web applications using OWASP ZAP (Zed Attack Proxy). 
-## Key Features
-- Perform security scans on specified target URLs
-- Retrieve high and medium risk security alerts 
-## Main Functions 
-**Security Scanning**
-- zap_scan: Initiates a security scan on a specified target URL, performing both spidering and passive scanning processes 
-
-**Alert Retrieval**
-- get_high_risk_alerts: Fetches and returns high-risk security alerts as a JSON-formatted string
-- get_medium_risk_alerts: Retrieves and returns medium-risk security alerts as a JSON-formatted string 
-## Usage Notes
-- Ensure ZAP is running and properly configured before using this tool
-- The tool generates a JSON report file with detailed alert information after scanning 
-## Configuration:
-- This tool requires specifying an API key and ZAP port.
-- Configure the API key in the ZAP application under Tools -> Options -> API
-- Set the ZAP port to match the local proxy configuration in ZAP under Options -> Network -> Local Proxy
 
 # Zapier
 
 The Zapier Tool provides functionality to interact with Zapier and connected systems using the Zapier API. 
 ## Key Features
-- List available Zaps for the authenticated user
-- Execute specific Zaps with custom input data
-- Retrieve data from connected systems using Zap actions
-- Write data to connected systems using Zap actions 
+- List available Zaps
+- Execute Zaps
+- Retrieve data from connected systems
+- Write data to connected systems 
 ## Main Functions 
 **Zap Management**
-- list_zaps: Retrieve a list of all available Zaps for the authenticated user 
+- list_zaps: Retrieve a list of available Zaps for the authenticated user 
 
 **Zap Execution**
-- execute_zap: Execute a specific Zap with provided input data 
+- execute_zap: Execute a specific Zap with given input data 
 
 **Data Operations**
 - retrieve_data: Fetch data from a connected system using a specific Zap action
 - write_data: Send data to a connected system using a specific Zap action 
 ## Usage Notes
 - All functions return JSON strings containing the results or error details
-- Error handling is implemented for API connection issues and response processing 
+- Error handling is built into each function to manage API connection issues 
 ## Configuration
-- This tool requires specifying a Zapier API key. Configure it in the auth_config with the key "ZAPIER_API_KEY".
+- This tool requires specifying a Zapier API key. Configure it with your Zapier API key to access Zapier services.
+
 
 # Zyte Web Scraping
 
@@ -1551,28 +1571,154 @@ The Zyte Web Scraping Tool provides functionality to scrape web pages using the 
 **Web Scraping**
 - scrape_web_page: Fetch the browser-rendered content of a web page 
 ## Usage Notes
-- The tool uses Zyte's API to render web pages, which can handle JavaScript and dynamic content 
+- The tool uses Zyte's API to render web pages, which can handle JavaScript-rendered content 
 ## Configuration
 - This tool requires a Zyte API key. Set the ZYTE_API_KEY environment variable with your API key.
 
+
 # Zyte Web Screenshots
 
-The Zyte Screenshot Tool provides functionality to capture web page screenshots using the Zyte.com service. 
+The Zyte Screenshot Tool provides functionality to capture screenshots of web pages using the Zyte.com service. 
 ## Key Features
-- Capture screenshots of web pages 
+- Capture high-quality screenshots of web pages 
 ## Main Functions 
-**Web Screenshot**
+**Web Page Screenshot**
 - get_page_screenshot: Returns an image of the browser rendering content of a specified web page 
 ## Usage Notes
-- This tool utilizes Zyte.com's web scraping and data extraction services 
+- The tool uses Zyte's API to capture screenshots
+- Returned screenshots are processed and converted to a suitable format for further use 
+## Configuration
+- This tool requires environment variables to be set for authentication with the Zyte API
+
+
+# appconnect_analysis
+
+The AppConnect Analysis Tool provides functionality to analyze IBM App Connect (formerly WebSphere Cast Iron) project structures, orchestrations, and mappings. 
+## Key Features
+- Analyze AppConnect project structures
+- Examine orchestration flows and activities
+- Extract detailed mapping information 
+## Main Functions 
+**Project Structure**
+- list_project_structure: List the project structure with focus on orchestrations 
+
+**Orchestration Analysis**
+- list_project_orchestrations: List all orchestrations in an AppConnect project
+- analyze_orchestration: Analyze a specific AppConnect orchestration with focus on mappings and flow 
+## Usage Notes
+- The tool recursively searches for project directories and files
+- Detailed analysis includes activity trees, mapping statistics, and data transformations 
 ## Configuration:
-- This tool requires environment variables to be set for authentication with Zyte.com services.
+- This tool does not require any specific configuration or API keys.
 
 
+# coda
+
+The Coda Tool provides functionality to interact with Coda documents, tables, and manage permissions using the Coda API. 
+## Key Features
+- List and retrieve Coda documents
+- Manage tables and rows within documents
+- Export document contents
+- Retrieve analytics data for documents and pages 
+## Main Functions 
+**Document Management**
+- list_docs: List available Coda documents
+- get_doc_details: Get details about a specific document
+- get_doc_contents: Retrieve full contents of a document including page content and tables 
+
+**Table and Row Operations**
+- list_tables: List tables in a document
+- get_table: Get details about a specific table
+- list_rows: List rows in a table with optional filtering
+- get_row: Get details about a specific row
+- insert_rows: Insert or upsert rows into a table
+- update_row: Update a specific row in a table
+- delete_row: Delete a specific row from a table 
+
+**Analytics**
+- get_doc_analytics: Retrieve analytics data for documents
+- get_page_analytics: Get analytics data for pages within a document
+- get_doc_analytics_summary: Get summarized analytics data for documents 
+## Usage Notes
+- All functions require a document ID and some require additional identifiers for tables or rows
+- Analytics functions offer various filtering options 
+## Configuration
+- This tool requires specifying a Coda API key. Configure it in the app under tools->options->API key.
 
 
+# list_manager
+
+The List Manager Tool provides functionality to create, manage, and manipulate lists with multiple columns using DuckDB as a backend. 
+## Key Features
+- Create and manage lists with custom columns and types
+- Add, update, remove, and search items in lists
+- Merge lists and manage columns
+- Import and export list data
+- Retrieve list summaries and schemas 
+## Main Functions 
+**List Creation and Management**
+- create_list: Create a new list with specified columns and an optional primary key
+- add_items: Add multiple items to an existing list
+- update_items: Update items in a list matching specified criteria
+- remove_items: Remove items from a list based on a condition
+- add_column: Add a new column to an existing list 
+
+**List Operations**
+- search_list: Search for items in a list using SQL-like queries
+- merge_lists: Merge items from one list into another
+- export_list: Export a list to a file in CSV, JSON, or Excel format
+- import_list: Import items from a file into a new or existing list 
+
+**List Information**
+- get_list_summary: Retrieve summary statistics about a list
+- get_list_schema: Get schema information for a list
+- list_all_lists: Get information about all lists in the database 
+
+**List Deletion**
+- delete_list: Delete a list and its metadata completely from the database 
+## Usage Notes
+- The tool uses DuckDB as a backend, providing SQL-like functionality for list operations
+- System columns (e.g., system_id, created_at, modified_at) are automatically managed
+- Lists can have a natural primary key for item identification 
+## Configuration
+- This tool requires specifying a database file path for DuckDB storage.
 
 
+# nmap
+
+The Nmap Tool provides functionality to perform advanced network scans using the Nmap security scanner. 
+## Key Features
+- Conduct customizable port scans on specified targets
+- Detect operating systems and service versions
+- Run Nmap scripts for vulnerability assessment 
+## Main Functions 
+**Network Scanning**
+- nmap_scan: Perform an advanced network scan on a specified target 
+## Usage Notes
+- Some scan types and features (like SYN scans and OS detection) require root privileges
+- Non-root users are automatically switched to TCP connect scans
+- Scan results can be returned in normal, XML, or JSON formats 
+## Configuration:
+- This tool does not require API keys or additional authentication
 
 
+# zap
 
+The ZAP Tool provides functionality to perform security scans on web applications using OWASP ZAP (Zed Attack Proxy). 
+## Key Features
+- Perform comprehensive security scans on target URLs
+- Retrieve high and medium risk security alerts 
+## Main Functions 
+**Security Scanning**
+- zap_scan: Initiates a full security scan on a specified target URL, including spidering, passive scanning, and active scanning 
+
+**Alert Retrieval**
+- get_high_risk_alerts: Fetches high risk security alerts from the latest scan
+- get_medium_risk_alerts: Retrieves medium risk security alerts from the latest scan 
+## Usage Notes
+- The tool generates a JSON report file with detailed alert information after each scan
+- Scan progress and results are logged for monitoring 
+## Configuration:
+- This tool requires specifying an API key and ZAP port.
+- Configure the API key in the OWASP ZAP application under Tools -> Options -> API
+- Set the ZAP port to match the local proxy configuration in Options -> Network -> Local Proxy
