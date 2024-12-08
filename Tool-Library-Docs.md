@@ -21,7 +21,7 @@ The Admin Tool provides functionality for managing agent schedules and retrievin
 ## Usage Notes
 - This tool interacts with various services, including a trigger service for job and trigger management
 - The tool uses the tenant ID from the run context for API calls 
-## Configuration:
+## Configuration
 - This tool may require authentication credentials for certain API calls, though they are not explicitly set in the provided code.
 
 
@@ -242,7 +242,7 @@ The Database Tool provides functionality to interact with various types of datab
 - Supports multiple database types including PostgreSQL, MySQL, and MSSQL
 - Handles various connection string formats and CLI-style commands
 - Provides error handling for connection issues and query execution 
-## Configuration:
+## Configuration
 - This tool requires specifying a database configuration. Configure it with a connection string in the format: `postgresql://user:pass@host/database`.
 
 
@@ -259,7 +259,7 @@ The Discord Tool provides functionality to send messages and rich embeds to a Di
 ## Usage Notes
 - Messages are sent with a "from Supercog" signature
 - Embed colors can be customized using hexadecimal color codes 
-## Configuration:
+## Configuration
 - This tool requires specifying a Discord webhook URL for authentication.
 
 
@@ -378,7 +378,7 @@ The Dynamic Tool Builder provides functionality to dynamically create and manage
 ## Usage Notes
 - The Dynamic Tool Builder uses Python's metaprogramming capabilities to create new classes at runtime
 - Created tools are registered in the global TOOL_REGISTRY 
-## Configuration:
+## Configuration
 - This tool requires an OpenAI API key for certain operations.
 
 
@@ -423,7 +423,7 @@ The Excel Tool provides functionality to read, write, and manipulate Excel files
 ## Usage Notes
 - File operations are performed using the openpyxl and pandas libraries
 - Sheet names can be specified by name or index (1-based) 
-## Configuration:
+## Configuration
 - This tool does not require any specific configuration or API keys.
 
 
@@ -453,7 +453,7 @@ The FTP Tool provides functionality for interacting with FTP servers, allowing f
 ## Usage Notes
 - Most operations require an active connection to the FTP server
 - File paths should be specified relative to the current working directory on the server 
-## Configuration:
+## Configuration
 - This tool requires FTP server credentials for authentication.
 
 
@@ -737,7 +737,7 @@ The Image Analysis Tool provides functionality to analyze images using either Cl
 - Supports various image formats and sources (URL or local file path)
 - Automatically handles image resizing and chunking when necessary
 - Provides detailed statistics on image processing and cost estimation 
-## Configuration:
+## Configuration
 - This tool requires API keys for OpenAI and Anthropic services.
 
 
@@ -921,7 +921,7 @@ The PDF Tool provides functionality to interact with PDF files, including readin
 ## Usage Notes
 - PDF files are stored and retrieved from S3
 - Generated PDFs and images are accessible via download links 
-## Configuration:
+## Configuration
 - This tool requires specifying a database configuration.
 - OpenAI API key is required for certain operations.
 
@@ -1015,7 +1015,7 @@ The REST API Tool provides functionality to interact with various REST API endpo
 - Allows specifying a delay before making the API call
 - Can return responses as pandas DataFrames for JSON data
 - Handles image responses by uploading to S3 and returning a markdown-formatted image link 
-## Configuration:
+## Configuration
 - This tool uses environment variables for sensitive information.
 
 
@@ -1077,7 +1077,7 @@ The SMS Tool provides functionality to send SMS messages via email to recipients
 - Supports multiple carriers including T-Mobile, AT&T, Verizon, Claro, Sprint, and SprintPCS
 - Carrier must be specified when sending a message
 - Message content is appended with "(sent by supercog.ai)" 
-## Configuration:
+## Configuration
 - This tool requires specifying email credentials for the sender. Configure it with a sender's email address and password.
 
 
@@ -1170,7 +1170,7 @@ The Sample Data Tool provides functionality to create and generate sample CSV da
 ## Usage Notes
 - The tool uses OpenAI's API to intelligently generate realistic sample data
 - Generated CSV files are stored locally 
-## Configuration:
+## Configuration
 - This tool requires specifying an OpenAI API key.
 
 
@@ -1237,7 +1237,7 @@ The ServiceNow Custom Tool provides functionality to interact with ServiceNow in
 ## Usage Notes
 - Most functions require an initialized ServiceNow session
 - Proper error handling is implemented for API requests 
-## Configuration:
+## Configuration
 - This tool requires specifying ServiceNow credentials including instance URL, username, and password.
 
 
@@ -1372,7 +1372,7 @@ The Swagger Tool provides functionality to retrieve and process Swagger API docu
 ## Usage Notes
 - Ensure Swagger documentation is loaded before using other functions
 - The tool uses GPT-4 to find relevant endpoints based on search queries 
-## Configuration:
+## Configuration
 - This tool requires specifying an OpenAI API key.
 
 
@@ -1461,7 +1461,7 @@ The Slack Web Browser Tool provides functionality to perform web searches and re
 ## Usage Notes
 - The tool combines results from web searches and LinkedIn profile data
 - For people searches, it returns a summary including LinkedIn profile information and general web search results 
-## Configuration:
+## Configuration
 - This tool requires API keys for Tavily and LinkedIn data access.
 
 
@@ -1606,7 +1606,7 @@ The AppConnect Analysis Tool provides functionality to analyze IBM App Connect (
 ## Usage Notes
 - The tool recursively searches for project directories and files
 - Detailed analysis includes activity trees, mapping statistics, and data transformations 
-## Configuration:
+## Configuration
 - This tool does not require any specific configuration or API keys.
 
 
@@ -1696,7 +1696,7 @@ The Nmap Tool provides functionality to perform advanced network scans using the
 - Some scan types and features (like SYN scans and OS detection) require root privileges
 - Non-root users are automatically switched to TCP connect scans
 - Scan results can be returned in normal, XML, or JSON formats 
-## Configuration:
+## Configuration
 - This tool does not require API keys or additional authentication
 
 
@@ -1716,7 +1716,7 @@ The ZAP Tool provides functionality to perform security scans on web application
 ## Usage Notes
 - The tool generates a JSON report file with detailed alert information after each scan
 - Scan progress and results are logged for monitoring 
-## Configuration:
+## Configuration
 - This tool requires specifying an API key and ZAP port.
 - Configure the API key in the OWASP ZAP application under Tools -> Options -> API
 - Set the ZAP port to match the local proxy configuration in Options -> Network -> Local Proxy
