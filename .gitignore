@@ -1,3 +1,5 @@
 .DS_Store
 .venv
 generate_tools_docs.py
+generate_help_link.py
+tool_help_links.py
