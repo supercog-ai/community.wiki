@@ -105,22 +105,6 @@ The Basic Data Tool provides functionality to work with data objects, particular
 - For other data types, the content is converted to a string representation
 - The preview is limited to a maximum of 1000 rows for DataFrames The tool does not require API keys or special authentication.
 
-# CSV
-
-The CSV Tool provides functionality to read and write CSV files. 
-## Key Features
-- Read data from CSV files
-- Write data to CSV files 
-## Main Functions 
-**CSV File Operations**
-- access_csv_file: Read from or write to a CSV file 
-## Usage Notes
-- The tool operates on local CSV files
-- File paths should be provided as full paths
-- For writing, data should be provided as a list of rows 
-## Configuration:
-- This tool does not require any special configuration or API keys
-
 # CaldavCalendar
 
 The CalDAV Tool provides functionality to interact with CalDAV-compatible calendar servers, including special support for iCloud Calendar integration. 
@@ -196,6 +180,38 @@ The Matplotlib Chart Tool provides functionality to create various types of char
 - All chart creation functions return a dictionary containing a markdown-formatted image link
 - Charts are automatically saved and uploaded to S3 for easy sharing and embedding
 
+# coda
+
+The Coda Tool provides functionality to interact with Coda documents, tables, and manage permissions using the Coda API. 
+## Key Features
+- List and retrieve Coda documents
+- Manage tables and rows within documents
+- Retrieve document contents and analytics 
+## Main Functions 
+**Document Management**
+- list_docs: List available Coda documents
+- get_doc_details: Get details about a specific Coda document
+- get_doc_contents: Retrieve full contents of a Coda document 
+
+**Table Operations**
+- list_tables: List tables in a Coda document
+- get_table: Get details about a specific table
+- list_rows: List rows in a table with optional filtering
+- get_row: Get details about a specific row
+- insert_rows: Insert or upsert rows into a table
+- update_row: Update a specific row in a table
+- delete_row: Delete a specific row from a table 
+
+**Analytics**
+- get_doc_analytics: Retrieve analytics data for documents
+- get_page_analytics: Get analytics data for pages within a document
+- get_doc_analytics_summary: Get summarized analytics data for documents 
+## Usage Notes
+- This tool interacts with the Coda API v1
+- Rate limiting is handled automatically with retries 
+## Configuration
+- This tool requires a Coda API key for authentication. Generate an API key at https://coda.io/account under 'API Settings'.
+
 # Code Interpreter
 
 The Code Interpreter Tool provides functionality to execute code dynamically in a sandboxed environment using the E2B Code Interpreter. 
@@ -229,6 +245,22 @@ The Code Introspection Tool provides functionality to interact with and manipula
 ## Usage Notes
 - This tool is designed for internal code introspection and modification within the supercog system
 - Exercise caution when modifying source files to maintain system integrity
+
+# CSV
+
+The CSV Tool provides functionality to read and write CSV files. 
+## Key Features
+- Read data from CSV files
+- Write data to CSV files 
+## Main Functions 
+**CSV File Operations**
+- access_csv_file: Read from or write to a CSV file 
+## Usage Notes
+- The tool operates on local CSV files
+- File paths should be provided as full paths
+- For writing, data should be provided as a list of rows 
+## Configuration:
+- This tool does not require any special configuration or API keys
 
 # Database
 
@@ -416,37 +448,6 @@ The Excel Tool provides functionality to read, write, and manipulate Excel files
 ## Configuration:
 - This tool does not require any specific configuration or API keys.
 
-# FTP
-
-The FTP Tool provides functionality to interact with FTP servers, allowing file and directory operations. 
-## Key Features
-- Connect to and disconnect from FTP servers
-- Upload and download files
-- Manage directories and file permissions 
-## Main Functions 
-**Connection Management**
-- connect: Establish a connection to an FTP server
-- disconnect: Close the connection to the FTP server 
-
-**File Operations**
-- get_ftp_file: Download a file from the FTP server
-- put_ftp_file: Upload a file to the FTP server
-- delete_file: Remove a file from the FTP server
-- rename_file: Rename a file on the FTP server 
-
-**Directory Operations**
-- ls: List files and directories in a specified directory
-- mkdir: Create a new directory on the FTP server
-- rmdir: Remove a directory from the FTP server 
-
-**Permissions**
-- change_permissions: Modify file permissions on the FTP server 
-## Usage Notes
-- Most functions require an active FTP connection
-- File paths are relative to the current working directory on the FTP server 
-## Configuration:
-- This tool requires FTP server credentials for authentication.
-
 # File Access
 
 The Read File Tool provides functionality to read, save, list, and extract content from various file types. 
@@ -489,6 +490,37 @@ The File Download Tool provides functionality to download files and content from
 - For HTML content, the tool automatically converts it to plain text
 - Content retrieval has a default limit of 4000 characters
 
+# FTP
+
+The FTP Tool provides functionality to interact with FTP servers, allowing file and directory operations. 
+## Key Features
+- Connect to and disconnect from FTP servers
+- Upload and download files
+- Manage directories and file permissions 
+## Main Functions 
+**Connection Management**
+- connect: Establish a connection to an FTP server
+- disconnect: Close the connection to the FTP server 
+
+**File Operations**
+- get_ftp_file: Download a file from the FTP server
+- put_ftp_file: Upload a file to the FTP server
+- delete_file: Remove a file from the FTP server
+- rename_file: Rename a file on the FTP server 
+
+**Directory Operations**
+- ls: List files and directories in a specified directory
+- mkdir: Create a new directory on the FTP server
+- rmdir: Remove a directory from the FTP server 
+
+**Permissions**
+- change_permissions: Modify file permissions on the FTP server 
+## Usage Notes
+- Most functions require an active FTP connection
+- File paths are relative to the current working directory on the FTP server 
+## Configuration:
+- This tool requires FTP server credentials for authentication.
+
 # Github
 
 The GitTool provides functionality to interact with GitHub repositories and perform various Git operations using the GitHub API. 
@@ -522,6 +554,28 @@ The GitTool provides functionality to interact with GitHub repositories and perf
 - All functions interact with the GitHub API and require appropriate permissions 
 ## Configuration
 - This tool requires a GitHub Personal Access Token for authentication. Configure it by setting the 'git_api_key' in the tool's credentials.
+
+# GmailAPI
+
+The GmailAPI Tool provides functionality to interact with Gmail, allowing users to search for emails, retrieve email details, and send emails. 
+## Key Features
+- Search for emails using Gmail's advanced search syntax
+- Retrieve detailed information about specific emails
+- Send emails with plain text or markdown content, including image attachments 
+## Main Functions 
+**Email Search**
+- search_for_emails: Search for email messages using Gmail API's advanced search syntax 
+
+**Email Retrieval**
+- get_email_details: Fetch detailed information about a specific email, including converted HTML to plain text 
+
+**Email Sending**
+- send_email: Compose and send an email with options for plain text or markdown content, and image attachment 
+## Usage Notes
+- The tool uses OAuth 2.0 for authentication with Gmail API
+- Credentials are automatically refreshed when expired 
+## Configuration
+- This tool requires OAuth 2.0 credentials for Gmail API access. Configure it with GMAIL_CLIENT_ID and GMAIL_CLIENT_SECRET in the global configuration.
 
 # Gmail Connector (IMAP)
 
@@ -560,28 +614,6 @@ The IMAPTool provides functionality to send and retrieve Gmail messages using IM
 ## Configuration
 - This tool requires Gmail credentials (email address and app password) for authentication
 - Users need to generate an app password for their Gmail account to use this tool
-
-# GmailAPI
-
-The GmailAPI Tool provides functionality to interact with Gmail, allowing users to search for emails, retrieve email details, and send emails. 
-## Key Features
-- Search for emails using Gmail's advanced search syntax
-- Retrieve detailed information about specific emails
-- Send emails with plain text or markdown content, including image attachments 
-## Main Functions 
-**Email Search**
-- search_for_emails: Search for email messages using Gmail API's advanced search syntax 
-
-**Email Retrieval**
-- get_email_details: Fetch detailed information about a specific email, including converted HTML to plain text 
-
-**Email Sending**
-- send_email: Compose and send an email with options for plain text or markdown content, and image attachment 
-## Usage Notes
-- The tool uses OAuth 2.0 for authentication with Gmail API
-- Credentials are automatically refreshed when expired 
-## Configuration
-- This tool requires OAuth 2.0 credentials for Gmail API access. Configure it with GMAIL_CLIENT_ID and GMAIL_CLIENT_SECRET in the global configuration.
 
 # Google Calendar
 
@@ -780,6 +812,41 @@ The LinkedIn Data Tool provides functionality to retrieve LinkedIn profile infor
 ## Configuration
 - This tool requires a RapidAPI key for authentication. Set the RAPIDAPI_KEY environment variable or configure it through the config module.
 
+# list_manager
+
+The List Manager Tool provides functionality to create, manage, and manipulate lists with multiple columns using DuckDB as a backend. 
+## Key Features
+- Create and manage lists with custom columns
+- Add, update, search, and remove items from lists
+- Merge lists and perform bulk operations
+- Import and export list data 
+## Main Functions 
+**List Management**
+- create_list: Create a new list with specified columns and an optional primary key
+- add_items: Add multiple items to an existing list
+- search_list: Search for items in a list using SQL WHERE clauses
+- update_items: Update items in a list matching specified conditions
+- remove_items: Remove items from a list based on a WHERE clause
+- add_column: Add a new column to an existing list 
+
+**List Operations**
+- merge_lists: Merge items from a source list into a target list
+- export_list: Export a list to a file in CSV, JSON, or Excel format
+- import_list: Import items from a file into a new or existing list 
+
+**List Information**
+- get_list_summary: Get summary statistics about a list
+- get_list_schema: Retrieve schema information for a list
+- list_all_lists: Get information about all lists in the database 
+
+**List Deletion**
+- delete_list: Delete a list and its metadata completely from the database 
+## Usage Notes
+- The tool uses DuckDB as a backend for storing list data
+- System columns (system_id, created_at, modified_at, is_completed, is_archived, notes) are automatically added to each list 
+## Configuration:
+- This tool requires specifying a database configuration.
+
 # Mapping
 
 The Mapping Tool provides functionality to move and transform data between multiple systems using CSV files and mapping configurations. 
@@ -853,6 +920,43 @@ Native Interpreter Tool The Native Interpreter Tool provides functionality to ex
 ## Configuration
 - This tool does not require any specific API keys or authentication
 
+# nmap
+
+The Nmap Tool provides functionality to perform advanced network scans using the Nmap (Network Mapper) security scanner. 
+## Key Features
+- Conduct customizable port scans on specified targets
+- Perform OS detection and version scanning
+- Execute Nmap scripts for vulnerability assessment 
+## Main Functions 
+**Network Scanning**
+- nmap_scan: Perform an advanced network scan on a specified target using Nmap 
+## Usage Notes
+- This tool allows for flexible configuration of scan parameters, including port range, scan type, and timing options
+- Results can be returned in various formats, including structured data, XML, or JSON
+- Use caution when scanning networks or systems you do not own or have explicit permission to test
+
+# Pandas
+
+The Pandas Tool provides functionality to manipulate dataframes and convert file formats into dataframes. 
+## Key Features
+- Read various file formats as dataframes
+- Manipulate dataframe columns
+- Convert dataframes to text
+- Write dataframes to files 
+## Main Functions 
+**File Operations**
+- read_file_as_dataframe: Read a file (CSV, Parquet, Excel) and return its contents as a DataFrame preview
+- read_file_as_text: Read a file and return its contents as text
+- write_dataframe_to_file: Write a DataFrame to a file in various formats (CSV, Parquet, Excel) 
+
+**DataFrame Manipulation**
+- add_column_to_dataframe: Add a new column to an existing DataFrame
+- get_dataframe_as_text: Convert a DataFrame to a string representation 
+## Usage Notes
+- File formats are automatically inferred from file extensions when possible
+- Supports CSV, Parquet, and Excel file formats
+- DataFrame operations use variable handles to reference dataframes
+
 # PDF Tool
 
 The PDF Tool provides functionality to interact with PDF files, including reading content, saving PDFs, and converting PDFs to images. 
@@ -877,28 +981,6 @@ The PDF Tool provides functionality to interact with PDF files, including readin
 ## Configuration
 - This tool requires specifying a database configuration.
 - OpenAI API key is required for certain operations.
-
-# Pandas
-
-The Pandas Tool provides functionality to manipulate dataframes and convert file formats into dataframes. 
-## Key Features
-- Read various file formats as dataframes
-- Manipulate dataframe columns
-- Convert dataframes to text
-- Write dataframes to files 
-## Main Functions 
-**File Operations**
-- read_file_as_dataframe: Read a file (CSV, Parquet, Excel) and return its contents as a DataFrame preview
-- read_file_as_text: Read a file and return its contents as text
-- write_dataframe_to_file: Write a DataFrame to a file in various formats (CSV, Parquet, Excel) 
-
-**DataFrame Manipulation**
-- add_column_to_dataframe: Add a new column to an existing DataFrame
-- get_dataframe_as_text: Convert a DataFrame to a string representation 
-## Usage Notes
-- File formats are automatically inferred from file extensions when possible
-- Supports CSV, Parquet, and Excel file formats
-- DataFrame operations use variable handles to reference dataframes
 
 # Playwright
 
@@ -946,6 +1028,24 @@ The RAG Tool provides functionality for Retrieval-Augmented Generation tasks usi
 - This tool requires specifying a database configuration. Configure it with a connection string in the format: `postgresql://user:pass@host/database`.
 - An OpenAI API key is required for embedding generation.
 - A Firecrawl API key is needed for web scraping capabilities.
+
+# Reflection
+
+The Reflection Tool provides functionality for an AI agent to reflect on its actions and learn from them. 
+## Key Features
+- Reflect on previous actions and outputs
+- Learn from reflections and errors 
+## Main Functions 
+**Reflection**
+- reflect: Instructs the LLM to reflect on the last run and fix any errors based on the current context 
+
+**Learning**
+- learn: Processes the result of a reflection or an error message for potential learning 
+## Usage Notes
+- The reflect function uses the current context from previous runs and outputs
+- The learn function currently adds reflections to the context, with plans for future implementation of a RAG database for more sophisticated learning 
+## Configuration
+- This tool does not require any specific API keys or authentication
 
 # REST API
 
@@ -997,39 +1097,6 @@ The Authorized REST API Tool provides functionality to make authenticated HTTP r
 - Supports Bearer token, Basic auth, custom request arguments, and custom headers for authentication 
 ## Configuration
 - This tool requires specifying authentication credentials in the Connection configuration.
-
-# Reflection
-
-The Reflection Tool provides functionality for an AI agent to reflect on its actions and learn from them. 
-## Key Features
-- Reflect on previous actions and outputs
-- Learn from reflections and errors 
-## Main Functions 
-**Reflection**
-- reflect: Instructs the LLM to reflect on the last run and fix any errors based on the current context 
-
-**Learning**
-- learn: Processes the result of a reflection or an error message for potential learning 
-## Usage Notes
-- The reflect function uses the current context from previous runs and outputs
-- The learn function currently adds reflections to the context, with plans for future implementation of a RAG database for more sophisticated learning 
-## Configuration
-- This tool does not require any specific API keys or authentication
-
-# SMS
-
-The SMS Tool provides functionality to send SMS messages via email to recipients on various mobile carriers. 
-## Key Features
-- Send SMS messages to phone numbers on supported carriers 
-## Main Functions 
-**SMS Sending**
-- send_sms_via_email: Send an SMS message to a specified phone number through email gateways 
-## Usage Notes
-- Supports multiple carriers including T-Mobile, AT&T, Verizon, Claro, Sprint, and SprintPCS
-- Carrier must be specified when sending a message
-- Messages are sent via email-to-SMS gateways provided by carriers 
-## Configuration
-- This tool requires specifying email credentials for the sender account.
 
 # Salesforce
 
@@ -1226,31 +1293,20 @@ The Slack Tool provides functionality to interact with Slack channels, send mess
 ## Configuration:
 - This tool requires Slack Bot Token and Signing Secret for authentication.
 
-# Slack Tool
+# SMS
 
-The Slack Tool provides functionality to interact with Slack channels, send messages, and retrieve information using the Slack API. 
+The SMS Tool provides functionality to send SMS messages via email to recipients on various mobile carriers. 
 ## Key Features
-- Send messages to Slack channels
-- List Slack channels
-- Fetch messages from Slack channels
-- List Slack users 
+- Send SMS messages to phone numbers on supported carriers 
 ## Main Functions 
-**Messaging**
-- send_slack_message: Send a message to a specified Slack channel 
-
-**Channel Management**
-- list_slack_channels: Retrieve a list of Slack channels, optionally filtered by name 
-
-**Message Retrieval**
-- fetch_slack_messages: Fetch recent messages from a specified Slack channel 
-
-**User Management**
-- list_slack_users: Retrieve a list of Slack users, optionally filtered by name 
-
+**SMS Sending**
+- send_sms_via_email: Send an SMS message to a specified phone number through email gateways 
 ## Usage Notes
-- This tool interacts with Slack using the Slack Bolt framework 
+- Supports multiple carriers including T-Mobile, AT&T, Verizon, Claro, Sprint, and SprintPCS
+- Carrier must be specified when sending a message
+- Messages are sent via email-to-SMS gateways provided by carriers 
 ## Configuration
-- This tool requires specifying Slack bot token and signing secret for authentication.
+- This tool requires specifying email credentials for the sender account.
 
 # Snowflake
 
@@ -1394,7 +1450,6 @@ The Web Browsing Tool provides functionality to search the web and retrieve cont
 - This tool requires a Scale SERP API key.
 - Optionally, a ScrapingBee API key can be configured for fallback functionality.
 
-
 # Web Search
 
 The Slack Web Browser Tool provides functionality to search the internet and retrieve information about people, including LinkedIn profiles. 
@@ -1479,6 +1534,26 @@ The YouTube Transcription Tool provides functionality to transcribe YouTube vide
 ## Configuration
 - This tool requires specifying a database configuration and an OpenAI API key.
 
+# zap
+
+The ZAP Tool provides functionality to perform security scans on web applications using OWASP ZAP (Zed Attack Proxy). 
+## Key Features
+- Perform security scans on specified target URLs
+- Retrieve high and medium risk security alerts 
+## Main Functions 
+**Security Scanning**
+- zap_scan: Initiates a security scan on a specified target URL, performing both spidering and passive scanning processes 
+
+**Alert Retrieval**
+- get_high_risk_alerts: Fetches and returns high-risk security alerts as a JSON-formatted string
+- get_medium_risk_alerts: Retrieves and returns medium-risk security alerts as a JSON-formatted string 
+## Usage Notes
+- Ensure ZAP is running and properly configured before using this tool
+- The tool generates a JSON report file with detailed alert information after scanning 
+## Configuration:
+- This tool requires specifying an API key and ZAP port.
+- Configure the API key in the ZAP application under Tools -> Options -> API
+- Set the ZAP port to match the local proxy configuration in ZAP under Options -> Network -> Local Proxy
 
 # Zapier
 
@@ -1531,38 +1606,11 @@ The Zyte Screenshot Tool provides functionality to capture web page screenshots 
 ## Configuration:
 - This tool requires environment variables to be set for authentication with Zyte.com services.
 
-# nmap
 
-The Nmap Tool provides functionality to perform advanced network scans using the Nmap (Network Mapper) security scanner. 
-## Key Features
-- Conduct customizable port scans on specified targets
-- Perform OS detection and version scanning
-- Execute Nmap scripts for vulnerability assessment 
-## Main Functions 
-**Network Scanning**
-- nmap_scan: Perform an advanced network scan on a specified target using Nmap 
-## Usage Notes
-- This tool allows for flexible configuration of scan parameters, including port range, scan type, and timing options
-- Results can be returned in various formats, including structured data, XML, or JSON
-- Use caution when scanning networks or systems you do not own or have explicit permission to test
 
-# zap
 
-The ZAP Tool provides functionality to perform security scans on web applications using OWASP ZAP (Zed Attack Proxy). 
-## Key Features
-- Perform security scans on specified target URLs
-- Retrieve high and medium risk security alerts 
-## Main Functions 
-**Security Scanning**
-- zap_scan: Initiates a security scan on a specified target URL, performing both spidering and passive scanning processes 
 
-**Alert Retrieval**
-- get_high_risk_alerts: Fetches and returns high-risk security alerts as a JSON-formatted string
-- get_medium_risk_alerts: Retrieves and returns medium-risk security alerts as a JSON-formatted string 
-## Usage Notes
-- Ensure ZAP is running and properly configured before using this tool
-- The tool generates a JSON report file with detailed alert information after scanning 
-## Configuration:
-- This tool requires specifying an API key and ZAP port.
-- Configure the API key in the ZAP application under Tools -> Options -> API
-- Set the ZAP port to match the local proxy configuration in ZAP under Options -> Network -> Local Proxy
+
+
+
+
