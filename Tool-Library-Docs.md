@@ -1,5 +1,3 @@
-# AI Agent Tools Documentation
-
 # Admin
 
 The Admin Tool provides functionality for managing agent schedules and retrieving system information. 
