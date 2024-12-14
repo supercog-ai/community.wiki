@@ -267,6 +267,10 @@ The Discord Tool provides functionality to send messages and rich embeds to a Di
 
 The Google Drive Doc Source tool provides functionality to load documents from Google Drive into your AI assistant's
 knowledge base.
+
+<img width="684" alt="Screenshot 2024-12-14 at 4 43 21 PM" src="https://github.com/user-attachments/assets/9784d141-2e6d-4d8f-b686-eb4d9ab48240" />
+
+
  
 ## Key Features
 - Initialize OAuth flow for Google Drive access
