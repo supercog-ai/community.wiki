@@ -622,37 +622,6 @@ The Google Calendar Tool provides functionality to interact with Google Calendar
 ## Configuration
 - This tool requires OAuth authentication with Google Calendar API.
 
-
-# Google Docs
-
-The Google Docs Tool provides functionality to interact with Google Drive, Docs, Sheets, and Slides using the Google Drive API. 
-## Key Features
-- List available Google Drives
-- Search for documents in Google Drive
-- Download and read document content
-- Create new documents, spreadsheets, or presentations
-- Update existing documents and spreadsheets
-- Share documents with other users 
-## Main Functions 
-**Drive and Document Management**
-- list_drives: List available Google Drives with optional usage information
-- search_for_docs: Search for files in Google Drive with various filtering options
-- download_doc: Download and read content from Google Docs, Sheets, or other supported file types 
-
-**Document Creation and Editing**
-- create_document: Create a new Google Document, Spreadsheet, or Presentation
-- update_document: Update an existing Google Document with new content
-- update_spreadsheet: Update or append data to a Google Spreadsheet 
-
-**Sharing**
-- share_document: Share a Google Drive file with another user, specifying access permissions 
-## Usage Notes
-- This tool uses the Google Drive API with the 'drive.file' scope, which requires explicit file access or use of the file picker.
-- When searching or listing files, only files explicitly shared with the application will be accessible. 
-## Configuration
-- This tool requires OAuth 2.0 credentials for authentication. Set the GDOCS_CLIENT_ID and GDOCS_CLIENT_SECRET environment variables with your Google OAuth client credentials.
-
-
 # Google News
 
 The Google News Tool provides functionality to retrieve and analyze news articles from Google News using various search and filtering options. 
