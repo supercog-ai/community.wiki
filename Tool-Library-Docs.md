@@ -265,20 +265,16 @@ The Discord Tool provides functionality to send messages and rich embeds to a Di
 
 # Docs from Google Drive
 
-The Google Drive Doc Source tool provides functionality to load documents from Google Drive using the Ragie API. 
+The Google Drive Doc Source tool provides functionality to load documents from Google Drive into your AI assistant's
+knowledge base.
+ 
 ## Key Features
 - Initialize OAuth flow for Google Drive access
-- Load documents from connected Google Drive accounts 
-## Main Functions 
-**Authorization**
-- get_authorize_url: Initialize Ragie OAuth flow and return the redirect URL for Google Drive connection 
+- Select files or folders to index in the Knowledge Base 
 ## Usage Notes
-- This tool requires a connection to be established through Ragie
-- The tool is designed to work within a tenant and index context 
-## Configuration
-- This tool requires a Ragie API key to be set in the global configuration
-- OAuth strategy is used for authentication, requiring user login to Google
-
+- You select which documents or folders in your Google Drive to share with the knowledge
+base. You can remove documents or unshare folders at any time.
+- Documents are only indexed in a knowledge base that you choose.
 
 # Docs from Local Files
 
