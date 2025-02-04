@@ -1,5 +1,7 @@
 _Tools_ are sets of functions that give your agents the ability to interact with the world and accomplish real tasks.
 
+_Connections_ are sets of function that operate on authenticated connections to software as a service systems like Salesforce.com.
+
 A tool is defined by:
 
 1. It's name and icon
