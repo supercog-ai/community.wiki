@@ -6,7 +6,6 @@ A tool is defined by:
 
 1. It's name and icon
 2. A set of functions that it explains to the LLM
-3. Any _credentials_ required for authenticated system access
 
 After you attach a tool to your agent, you can hover over the tool to see the functions that your agent can use:
 
@@ -30,15 +29,15 @@ One thing to note is that the more tools you give your agent, the more likely it
 
 So if you are having trouble getting the right behaviour from your agent, it is a good idea to try removing a tool to see if that improves the results.
 
-## Authenticated tools
-
-Some of the tools available in Supercog require some form of _authentication_ to use. We support a few
-different mechanisms for authentication:
-
 ### Connections
 
-When you add a tool that requires credentials to use, a modal window will appear requesting that you
-provide the credentials. Some tools which support **Oauth** will show a `Connect` button for the oauth flow.
+When you need access to a system that requires credentials to use look for it in the Connections tab. Below is a sample Connections tab:
+<img width="617" alt="Screenshot 2025-02-03 at 4 27 16 PM" src="https://github.com/user-attachments/assets/de5a7bb9-bf66-4210-9a58-6acd400e16e5" />
+
+If your connection does not yet exist then you can create a new one. Next to the blue New Connection button is a pulldown with a list of connections you can configure. Select the one you want and click the blue button. For example: Choose Salesforce and click the button. A modal window will appear requesting that you provide the credentials. 
+<img width="593" alt="Screenshot 2025-02-03 at 4 35 06 PM" src="https://github.com/user-attachments/assets/1604dfb2-b9e5-41f4-9750-dc7563ecc4bf" />
+
+Some tools which support **Oauth** will show a `Connect` button for the oauth flow.
 
 You should name the connection after the purpose of the connected system, like `Sales CRM - Salesforce`
 or `JIRA - Engineering`.
@@ -73,9 +72,9 @@ Some standard Env Vars used by Supercog include:
 | EMAIL_WHITELIST | Comma separated list of email addresses for the Email tool |
 
 
-## Available Tools
+## Available Tools and Connections
 
-Supercog comes with a large set of available tools, covering a lot of "data processing" problems:
+Supercog comes with a large set of available tools and connections, covering a lot of "data processing" problems:
 
 - reading and writing files in different formats
 - accessing documents and cloud storage (S3)
