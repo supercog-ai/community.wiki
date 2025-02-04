@@ -34,7 +34,7 @@ The built-in _My Supercog_ agent is available any time as your personal assistan
 - Pull information from my Email
 - Scan or create new issues in Github
 
-_My Supercog_ can enable use any tool available in the system, just ask it do so:
+_My Supercog_ can enable the use of any tool available in the system, just ask it do so:
 
 - Read text from images, or generate new images
 - Convert text to audio or vice versa
