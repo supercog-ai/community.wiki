@@ -79,7 +79,7 @@ Once you have created a connection, then it will appear in the drop-down next to
 
 Now that you understand the Supercog basics, you can learn more if you wish:
 
-* Learn more about [Tools](./Agent-Tools)
+* Learn more about [Tools & Connections](./Agent-Tools)
 * See tips on how to [build agents](./Building-Agents) effectively
 * Learn about [Triggers](./triggers) for activating your agents automatically.
 * Support for different [LLM models](./LLM-Models)
